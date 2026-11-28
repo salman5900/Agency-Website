@@ -8,7 +8,7 @@ It is a **100% frontend website** (no custom server or database required) built 
 - **Desktop (`1024px` and wider)**: A spacious, editorial layout with a floating frosted-glass navigation bar, a panoramic curved product showcase carousel, and interactive service tabs.
 - **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, an icon-only floating glass bottom dock, and an upward-animating **keyword Search bar** that lets visitors jump straight to services, builds, or WhatsApp in two taps.
 
-> **Live Website:** [https://salman5900.github.io/Agency-Website/](https://salman5900.github.io/Agency-Website/)
+> **Live Website:** [https://thebetterconnect.com/](https://thebetterconnect.com/)
 
 ---
 
@@ -85,7 +85,7 @@ Gives prospective clients multiple easy ways to reach out: a clean 4-field **Inq
 - **Apple-Inspired Liquid Glass Chrome**: Floating navbars, buttons, and cards use translucent frosted glass gradients (`backdrop-filter: blur(...) saturate(...)`) with specular inner rim highlights.
 - **Smooth Animations on All Hardware**: Powered by `motion` (`motion/react`), scroll reveals animate **only `transform` and `opacity`** (never expensive animated blur filters) and wait until sections reach the comfortable lower-middle reading zone (`margin: '0px 0px -18% 0px'`) before stepping in sequentially—keeping scrolling smooth even on budget laptops and phones.
 - **Strict Desktop/Mobile Isolation**: Desktop (`>= 1024px`) and Mobile (`< 1024px`) navigation, hero carousels, and Service Pillar interactions are separated cleanly so tuning mobile never breaks desktop.
-- **GitHub Pages Ready (Clean URLs)**: Configured with `/Agency-Website/` base path handling, self-hosted fonts bundled by Vite, and a `public/404.html` redirect so refreshing any page link (`/services`, `/work/malabar-fresh-commerce`) works seamlessly on GitHub Pages.
+- **GitHub Pages Ready (Custom Domain + Clean URLs)**: Configured with root `/` base path handling, `public/CNAME` (`thebetterconnect.com`), self-hosted fonts bundled by Vite, and a `public/404.html` redirect so refreshing any page link (`/services`, `/work/malabar-fresh-commerce`) works seamlessly on GitHub Pages.
 
 ---
 
@@ -115,11 +115,11 @@ This project uses the [`gh-pages`](https://www.npmjs.com/package/gh-pages) packa
    npm run deploy
    ```
 2. On GitHub (`salman5900/Agency-Website`), open **Settings → Pages**.
-3. Under **Build and deployment → Source**, confirm **Deploy from a branch** is selected with branch **`gh-pages`** (`/ (root)`). *(GitHub usually sets this automatically right after your first `npm run deploy`.)*
+3. Under **Build and deployment → Source**, confirm **Deploy from a branch** is selected with branch **`gh-pages`** (`/ (root)`), and **`thebetterconnect.com`** is saved under **Custom domain** (`public/CNAME` preserves it on every deploy).
 4. Visit your live website:
-   **[https://salman5900.github.io/Agency-Website/](https://salman5900.github.io/Agency-Website/)**
+   **[https://thebetterconnect.com/](https://thebetterconnect.com/)**
 
-*(If you later connect a custom domain like `betterconnect.in`, set `VITE_BASE_PATH=/` when building and update `pathSegmentsToKeep = 0` in `public/404.html`.)*
+*(If you ever deploy without a custom domain on `salman5900.github.io/Agency-Website/`, remove `public/CNAME`, set `VITE_BASE_PATH=/Agency-Website/`, and set `pathSegmentsToKeep = 1` in `public/404.html`.)*
 
 ---
 
@@ -147,7 +147,7 @@ npm run typecheck
 # Typecheck and build production bundle into dist/
 npm run build
 
-# Preview the production build locally (http://localhost:4173/Agency-Website/)
+# Preview the production build locally (http://localhost:4173/)
 npm run preview
 
 # Build and deploy dist/ to the gh-pages branch on GitHub Pages
@@ -163,6 +163,7 @@ npm run deploy
 │   └── screenshots/                 # Desktop & Mobile screenshots for all pages
 ├── public/
 │   ├── 404.html                     # Clean-URL SPA redirect for GitHub Pages
+│   ├── CNAME                        # Custom domain (thebetterconnect.com)
 │   ├── favicon.png
 │   └── images/                      # Studio renders for Featured Builds
 ├── src/
