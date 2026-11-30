@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>BetterConnect — Connecting Ideas. Building Futures</title>
     <meta
       name="description"
@@ -10,6 +13,18 @@
     />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('betterconnect-theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+          } else {
+            document.documentElement.dataset.theme = 'light';
+          }
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
       (function (l) {
         if (l.search[1] === '/') {
           var decoded = l.search
@@ -27,8 +42,8 @@
         }
       })(window.location);
     </script>
-    <script type="module" crossorigin src="/assets/index-Cph-kvNu.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-ryyjD5cm.css">
+    <script type="module" crossorigin src="/assets/index-B3jTy6XR.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-yyku6mBV.css">
   </head>
   <body>
     <div id="root"></div>
