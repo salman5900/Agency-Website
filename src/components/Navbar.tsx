@@ -34,7 +34,7 @@ export function Navbar() {
       >
         <Link
           to="/"
-          className="flex items-center gap-2.5 text-[#111111] font-display font-semibold text-[1.0625rem] tracking-tight shrink-0"
+          className="flex items-center gap-2.5 text-[var(--ink-primary)] font-display font-semibold text-[1.0625rem] tracking-tight shrink-0"
         >
           <BrandMark className="h-[22px] w-auto" />
           <span>{AGENCY_CONFIG.name}</span>
@@ -53,15 +53,15 @@ export function Navbar() {
                   className={[
                     'group relative z-10 block px-4 py-1.5 rounded-full text-sm font-medium transition-colors duration-200',
                     isActive
-                      ? 'text-[#111111]'
-                      : 'text-[#2C2B28] hover:text-[#111111]',
+                      ? 'text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-nav-idle)] hover:text-[var(--ink-primary)]',
                   ].join(' ')}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="navbar-active-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white/70 border border-white/90 shadow-[0_2px_10px_-2px_rgba(17,17,17,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-[var(--glass-nav-active-pill)] border border-[var(--glass-nav-active-border)] shadow-[0_2px_10px_-2px_rgba(17,17,17,0.12)]"
                     />
                   )}
                   <span className="relative inline-block">

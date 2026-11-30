@@ -65,8 +65,8 @@ export const AGENCY_CONFIG = {
   teamSize: 5,
   inquiryEndpoint:
     import.meta.env.VITE_FORM_ENDPOINT ||
-    'https://formsubmit.co/ajax/salmanahamed5900@gmail.com',
-  contactEmail: 'salmanahamed5900@gmail.com',
+    'https://formsubmit.co/ajax/contact@thebetterconnect.com',
+  contactEmail: 'contact@thebetterconnect.com',
   whatsappHref:
     'https://wa.me/919544571233?text=Hi%20BetterConnect%2C%20we%27d%20like%20to%20discuss%20a%20project.',
   instagramHref: '',

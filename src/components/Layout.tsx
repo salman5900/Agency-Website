@@ -12,7 +12,7 @@ export function Layout() {
   }, [pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F6F2] text-[#111111] pb-24 lg:pb-0">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-canvas)] text-[var(--ink-primary)] pb-24 lg:pb-0 transition-colors duration-200">
       <Navbar />
       <MobileNav />
       <main className="flex-1">

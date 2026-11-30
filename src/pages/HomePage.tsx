@@ -66,7 +66,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
-            className="font-display text-[2.35rem] lg:text-[3.5rem] leading-[1.07] lg:leading-[1.05] font-semibold text-[#111111] max-w-3xl mx-auto"
+            className="font-display text-[2.35rem] lg:text-[3.5rem] leading-[1.07] lg:leading-[1.05] font-semibold text-[var(--ink-primary)] max-w-3xl mx-auto"
           >
             Digital products built for real businesses.
           </motion.h1>
@@ -74,7 +74,7 @@ export function HomePage() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="mt-3.5 lg:mt-4 text-base lg:text-lg leading-relaxed text-[#4D4B46] max-w-2xl mx-auto"
+            className="mt-3.5 lg:mt-4 text-base lg:text-lg leading-relaxed text-[var(--ink-secondary)] max-w-2xl mx-auto"
           >
             A five-person team in Kerala bringing international-quality web apps, mobile
             apps, and custom software to small businesses and growing brands.
@@ -120,10 +120,10 @@ export function HomePage() {
                   <span
                     key={member.id}
                     className={[
-                      'w-7 h-7 rounded-full border-2 border-[#F7F6F2] flex items-center justify-center text-[10px] font-semibold',
+                      'w-7 h-7 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center text-[10px] font-semibold',
                       index === 0
                         ? 'bg-[#FF5A1F] text-white'
-                        : 'bg-[#111111] text-[#F7F6F2]',
+                        : 'bg-[#232328] text-[#F5F4EE]',
                     ].join(' ')}
                   >
                     {member.initials}
@@ -131,10 +131,10 @@ export function HomePage() {
                 ))}
               </div>
               <div className="text-left">
-                <div className="text-xs font-semibold text-[#111111]">
+                <div className="text-xs font-semibold text-[var(--ink-primary)]">
                   Team of {AGENCY_CONFIG.teamSize} · {AGENCY_CONFIG.location}
                 </div>
-                <div className="text-[11px] text-[#4D4B46]">Meet the builders</div>
+                <div className="text-[11px] text-[var(--ink-secondary)]">Meet the builders</div>
               </div>
             </Link>
           </div>
@@ -142,10 +142,10 @@ export function HomePage() {
           <div className="col-span-4 flex flex-col items-center justify-center gap-2">
             <a
               href="#why-betterconnect"
-              className="group flex flex-col items-center gap-2 text-xs font-medium text-[#4D4B46] hover:text-[#111111] transition-colors"
+              className="group flex flex-col items-center gap-2 text-xs font-medium text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] transition-colors"
             >
               <span>Explore More</span>
-              <span className="w-10 h-10 rounded-full border border-dashed border-[#111111]/35 flex items-center justify-center group-hover:border-[#FF5A1F] group-hover:text-[#FF5A1F] transition-colors">
+              <span className="w-10 h-10 rounded-full border border-dashed border-[var(--border-dashed)] flex items-center justify-center group-hover:border-[#FF5A1F] group-hover:text-[#FF5A1F] transition-colors">
                 <ArrowDown className="w-4 h-4" strokeWidth={1.75} />
               </span>
             </a>
@@ -192,8 +192,8 @@ export function HomePage() {
                 <span
                   key={member.id}
                   className={[
-                    'w-6 h-6 rounded-full border-2 border-[#F7F6F2] flex items-center justify-center text-[9px] font-semibold',
-                    index === 0 ? 'bg-[#FF5A1F] text-white' : 'bg-[#111111] text-[#F7F6F2]',
+                    'w-6 h-6 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center text-[9px] font-semibold',
+                    index === 0 ? 'bg-[#FF5A1F] text-white' : 'bg-[#232328] text-[#F5F4EE]',
                   ].join(' ')}
                 >
                   {member.initials}
@@ -201,10 +201,10 @@ export function HomePage() {
               ))}
             </div>
             <div className="text-left">
-              <div className="text-xs font-semibold text-[#111111]">
+              <div className="text-xs font-semibold text-[var(--ink-primary)]">
                 Team of {AGENCY_CONFIG.teamSize} · {AGENCY_CONFIG.location}
               </div>
-              <div className="text-[11px] text-[#4D4B46]">Meet the builders</div>
+              <div className="text-[11px] text-[var(--ink-secondary)]">Meet the builders</div>
             </div>
           </Link>
         </div>
@@ -214,17 +214,17 @@ export function HomePage() {
       <section id="why-betterconnect" className="max-w-6xl mx-auto px-5 lg:px-8 py-14 lg:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <Reveal className="lg:col-span-5">
-            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[#111111]">
+            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)]">
               Local roots, international engineering standards.
             </h2>
-            <p className="mt-4 lg:mt-5 text-[0.95rem] lg:text-base leading-relaxed text-[#4D4B46] max-w-md">
+            <p className="mt-4 lg:mt-5 text-[0.95rem] lg:text-base leading-relaxed text-[var(--ink-secondary)] max-w-md">
               Small companies and non-technical businesses rarely get clean, custom software—they
               get stuck with clumsy spreadsheets or generic templates. We bridge that gap.
             </p>
             <div className="mt-6 lg:mt-7">
               <Link
                 to="/about"
-                className="glass-pill rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 text-[#111111]"
+                className="glass-pill rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 text-[var(--ink-primary)]"
               >
                 <span>How our team works</span>
                 <ArrowRight className="w-4 h-4 text-[#FF5A1F]" strokeWidth={1.75} />
@@ -232,7 +232,7 @@ export function HomePage() {
             </div>
           </Reveal>
 
-          <RevealStagger className="lg:col-span-7 divide-y divide-black/10 border-t border-b border-black/10">
+          <RevealStagger className="lg:col-span-7 divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {[
               {
                 title: 'Built for everyday teams, not tech jargon',
@@ -256,10 +256,10 @@ export function HomePage() {
                   className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F] mt-2 shrink-0"
                 />
                 <div>
-                  <h3 className="font-display text-lg lg:text-xl font-semibold text-[#111111]">
+                  <h3 className="font-display text-lg lg:text-xl font-semibold text-[var(--ink-primary)]">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[#4D4B46] max-w-[65ch]">
+                  <p className="mt-2 text-[0.95rem] leading-relaxed text-[var(--ink-secondary)] max-w-[65ch]">
                     {item.detail}
                   </p>
                 </div>
@@ -273,10 +273,10 @@ export function HomePage() {
       <section className="max-w-6xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 lg:mb-10">
           <div>
-            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[#111111]">
+            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)]">
               What we build for Clients
             </h2>
-            <p className="mt-3 text-[0.95rem] lg:text-base text-[#4D4B46] max-w-xl">
+            <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
               Four focused Service Pillars covering everything needed to bring a business or
               product online.
             </p>
@@ -314,8 +314,8 @@ export function HomePage() {
                           className={[
                             'w-10 h-10 rounded-xl flex items-center justify-center shrink-0',
                             isSelected
-                              ? 'bg-white/12 text-[#FF5A1F]'
-                              : 'bg-[#EFECE4] text-[#111111]',
+                              ? 'bg-[#FF5A1F]/15 text-[#FF5A1F]'
+                              : 'bg-[var(--bg-surface-muted)] text-[var(--ink-primary)]',
                           ].join(' ')}
                         >
                           <Icon className="w-5 h-5" strokeWidth={1.75} />
@@ -325,7 +325,7 @@ export function HomePage() {
                           <div
                             className={[
                               'text-xs mt-0.5',
-                              isSelected ? 'text-white/70' : 'text-[#4D4B46]',
+                              isSelected ? 'opacity-75' : 'text-[var(--ink-secondary)]',
                             ].join(' ')}
                           >
                             {pillar.shortTag}
@@ -335,7 +335,7 @@ export function HomePage() {
                       <ArrowRight
                         className={[
                           'w-4 h-4 shrink-0 transition-transform',
-                          isSelected ? 'text-[#FF5A1F] translate-x-0.5' : 'text-[#6E6B64]',
+                          isSelected ? 'text-[#FF5A1F] translate-x-0.5' : 'text-[var(--ink-muted)]',
                         ].join(' ')}
                         strokeWidth={1.75}
                       />
@@ -359,28 +359,28 @@ export function HomePage() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-4">
-                    <span className="w-12 h-12 rounded-2xl bg-[#111111] text-[#FF5A1F] flex items-center justify-center">
+                    <span className="w-12 h-12 rounded-2xl bg-[var(--ink-primary)] text-[#FF5A1F] flex items-center justify-center">
                       <ActiveIcon className="w-6 h-6" strokeWidth={1.75} />
                     </span>
-                    <span className="glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-[#111111] tabular-nums">
+                    <span className="glass-pill rounded-full px-3.5 py-1 text-xs font-medium text-[var(--ink-primary)] tabular-nums">
                       {activePillar.timelineHint}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 font-display text-3xl font-semibold text-[#111111]">
+                  <h3 className="mt-6 font-display text-3xl font-semibold text-[var(--ink-primary)]">
                     {activePillar.title}
                   </h3>
-                  <p className="mt-3 text-base leading-relaxed text-[#4D4B46] max-w-[60ch]">
+                  <p className="mt-3 text-base leading-relaxed text-[var(--ink-secondary)] max-w-[60ch]">
                     {activePillar.summary}
                   </p>
 
-                  <div className="mt-6 pt-6 border-t border-black/8">
-                    <div className="text-xs font-semibold text-[#111111] mb-3">
+                  <div className="mt-6 pt-6 border-t border-[var(--border-hairline)]">
+                    <div className="text-xs font-semibold text-[var(--ink-primary)] mb-3">
                       Included deliverables
                     </div>
                     <ul className="grid grid-cols-2 gap-3">
                       {activePillar.deliverables.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5 text-sm text-[#4D4B46]">
+                        <li key={item} className="flex items-start gap-2.5 text-sm text-[var(--ink-secondary)]">
                           <Check className="w-4 h-4 text-[#FF5A1F] shrink-0 mt-0.5" strokeWidth={2} />
                           <span>{item}</span>
                         </li>
@@ -389,9 +389,9 @@ export function HomePage() {
                   </div>
                 </div>
 
-                <div className="mt-8 pt-5 border-t border-black/8 flex items-center justify-between gap-4">
-                  <div className="text-xs text-[#4D4B46]">
-                    <strong className="font-semibold text-[#111111]">Best fit:</strong>{' '}
+                <div className="mt-8 pt-5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-4">
+                  <div className="text-xs text-[var(--ink-secondary)]">
+                    <strong className="font-semibold text-[var(--ink-primary)]">Best fit:</strong>{' '}
                     {activePillar.idealFor}
                   </div>
                   <Link
@@ -426,22 +426,22 @@ export function HomePage() {
                         className={[
                           'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors',
                           isOpen
-                            ? 'bg-[#111111] text-[#FF5A1F]'
-                            : 'bg-[#EFECE4] text-[#111111]',
+                            ? 'bg-[var(--ink-primary)] text-[#FF5A1F]'
+                            : 'bg-[var(--bg-surface-muted)] text-[var(--ink-primary)]',
                         ].join(' ')}
                       >
                         <Icon className="w-5 h-5" strokeWidth={1.75} />
                       </span>
                       <div className="min-w-0">
-                        <div className="font-display text-base font-semibold text-[#111111]">
+                        <div className="font-display text-base font-semibold text-[var(--ink-primary)]">
                           {pillar.title}
                         </div>
-                        <div className="text-xs text-[#4D4B46] truncate">{pillar.shortTag}</div>
+                        <div className="text-xs text-[var(--ink-secondary)] truncate">{pillar.shortTag}</div>
                       </div>
                     </div>
                     <ChevronDown
                       className={[
-                        'w-4 h-4 text-[#4D4B46] shrink-0 transition-transform duration-300',
+                        'w-4 h-4 text-[var(--ink-secondary)] shrink-0 transition-transform duration-300',
                         isOpen ? 'rotate-180 text-[#FF5A1F]' : '',
                       ].join(' ')}
                     />
@@ -456,15 +456,15 @@ export function HomePage() {
                         transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
                         className="overflow-hidden"
                       >
-                        <div className="px-4 pb-5 pt-1 border-t border-black/8">
-                          <p className="text-sm leading-relaxed text-[#4D4B46] mt-3">
+                        <div className="px-4 pb-5 pt-1 border-t border-[var(--border-hairline)]">
+                          <p className="text-sm leading-relaxed text-[var(--ink-secondary)] mt-3">
                             {pillar.summary}
                           </p>
                           <ul className="mt-4 space-y-2">
                             {pillar.deliverables.map((item) => (
                               <li
                                 key={item}
-                                className="flex items-start gap-2 text-xs text-[#111111]"
+                                className="flex items-start gap-2 text-xs text-[var(--ink-primary)]"
                               >
                                 <Check
                                   className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5"
@@ -474,8 +474,8 @@ export function HomePage() {
                               </li>
                             ))}
                           </ul>
-                          <div className="mt-5 pt-4 border-t border-black/8 flex items-center justify-between gap-3">
-                            <span className="text-[11px] font-medium text-[#4D4B46] tabular-nums">
+                          <div className="mt-5 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                            <span className="text-[11px] font-medium text-[var(--ink-secondary)] tabular-nums">
                               {pillar.timelineHint}
                             </span>
                             <Link
@@ -501,10 +501,10 @@ export function HomePage() {
       <section className="max-w-6xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
         <Reveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8 lg:mb-10">
           <div>
-            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[#111111]">
+            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)]">
               Featured Builds
             </h2>
-            <p className="mt-3 text-[0.95rem] lg:text-base text-[#4D4B46] max-w-xl">
+            <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
               Template showcase builds illustrating how we structure retail storefronts,
               service booking apps, and internal dashboards—ready for your live links.
             </p>
@@ -524,26 +524,27 @@ export function HomePage() {
             to={`/work/${leadBuild.slug}`}
             className="group glass-window rounded-[24px] lg:rounded-[26px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:-translate-y-0.5 transition-transform duration-300"
           >
-            <div className="lg:col-span-7 bg-[#EFECE4] overflow-hidden h-[240px] lg:h-[360px]">
+            <div className="lg:col-span-7 bg-[var(--bg-surface-muted)] overflow-hidden h-[240px] lg:h-[360px]">
               <img
                 src={leadBuild.image}
                 alt={leadBuild.imageAlt}
+                decoding="async"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>
             <div className="lg:col-span-5 p-6 lg:p-9 flex flex-col justify-between">
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#4D4B46]">
+                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)]">
                   <span>{leadBuild.clientType}</span>
-                  <span className="inline-flex items-center gap-1.5 text-[#111111]">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-primary)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
                     {leadBuild.category}
                   </span>
                 </div>
-                <h3 className="mt-3 lg:mt-4 font-display text-2xl lg:text-3xl font-semibold text-[#111111]">
+                <h3 className="mt-3 lg:mt-4 font-display text-2xl lg:text-3xl font-semibold text-[var(--ink-primary)]">
                   {leadBuild.title}
                 </h3>
-                <p className="mt-2.5 lg:mt-3 text-sm lg:text-[0.95rem] leading-relaxed text-[#4D4B46]">
+                <p className="mt-2.5 lg:mt-3 text-sm lg:text-[0.95rem] leading-relaxed text-[var(--ink-secondary)]">
                   {leadBuild.summary}
                 </p>
               </div>
@@ -553,13 +554,13 @@ export function HomePage() {
                   {leadBuild.stack.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full bg-[#EFECE4] px-3 py-1 text-xs font-medium text-[#111111]"
+                      className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)]"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                <span className="glass-pill-dark rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#FF5A1F] transition-colors shrink-0">
+                <span className="glass-pill-dark rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors shrink-0">
                   <span>Inspect</span>
                   <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
                 </span>
@@ -576,7 +577,7 @@ export function HomePage() {
                 to={`/work/${build.slug}`}
                 className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
               >
-                <div className="h-[220px] lg:h-[260px] bg-[#EFECE4] overflow-hidden">
+                <div className="h-[220px] lg:h-[260px] bg-[var(--bg-surface-muted)] overflow-hidden">
                   <BuildVisual
                     build={build}
                     className="transition-transform duration-700 group-hover:scale-[1.03]"
@@ -584,23 +585,23 @@ export function HomePage() {
                 </div>
                 <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-xs font-medium text-[#4D4B46]">
+                    <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
                       <span>{build.clientType}</span>
-                      <span className="text-[#111111]">{build.category}</span>
+                      <span className="text-[var(--ink-primary)]">{build.category}</span>
                     </div>
-                    <h3 className="mt-3 font-display text-2xl font-semibold text-[#111111]">
+                    <h3 className="mt-3 font-display text-2xl font-semibold text-[var(--ink-primary)]">
                       {build.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#4D4B46]">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
                       {build.summary}
                     </p>
                   </div>
 
                   <div className="mt-6 flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#6E6B64]">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
                       {build.metricsLabel}
                     </span>
-                    <span className="glass-pill rounded-full w-9 h-9 flex items-center justify-center group-hover:bg-[#111111] group-hover:text-white transition-colors">
+                    <span className="glass-pill rounded-full w-9 h-9 flex items-center justify-center group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors">
                       <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
                     </span>
                   </div>
@@ -616,10 +617,10 @@ export function HomePage() {
         <Reveal>
           <div className="glass-window-strong rounded-[24px] lg:rounded-[28px] p-7 lg:p-12 grid grid-cols-1 lg:grid-cols-12 items-start lg:items-center gap-6 lg:gap-8">
             <div className="lg:col-span-7">
-              <h2 className="font-display text-[1.95rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[#111111]">
+              <h2 className="font-display text-[1.95rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)]">
                 Ready to bring your business online cleanly?
               </h2>
-              <p className="mt-3 text-[0.95rem] lg:text-base text-[#4D4B46] max-w-xl">
+              <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
                 Tell us what you’re building or fixing. Send an Inquiry directly to our email, or
                 reach out on WhatsApp—no formal RFP required.
               </p>
@@ -629,7 +630,7 @@ export function HomePage() {
                 href={AGENCY_CONFIG.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="glass-pill rounded-full px-5 py-3 text-sm font-medium inline-flex items-center gap-2 text-[#111111]"
+                className="glass-pill rounded-full px-5 py-3 text-sm font-medium inline-flex items-center gap-2 text-[var(--ink-primary)]"
               >
                 <MessageCircle className="w-4 h-4 text-[#FF5A1F]" strokeWidth={1.75} />
                 <span>WhatsApp Us</span>

@@ -5,13 +5,16 @@ import {
   Briefcase,
   Home,
   Layers,
+  Moon,
   Search,
   Send,
+  Sun,
   Users,
   X,
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useTheme } from '../context/ThemeContext';
 import { AGENCY_CONFIG } from '../data/agency';
 import { filterSearchEntries, type SearchEntry } from '../data/searchIndex';
 import { BrandMark } from './BrandMark';
@@ -27,6 +30,7 @@ const COMPACT_SEARCH_TAGS = ['Web Apps', 'Mobile', 'Ops', 'WhatsApp'] as const;
 export function MobileNav() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
+  const { isDark, toggleTheme } = useTheme();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
@@ -64,12 +68,12 @@ export function MobileNav() {
 
   return (
     <>
-      {/* Split Mobile Floating Top Bar: Brand Pill Left + About & Start Pill Right */}
+      {/* Split Mobile Floating Top Bar */}
       <header className="lg:hidden fixed top-3.5 inset-x-0 z-40 px-4 pointer-events-none">
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <Link
             to="/"
-            className="pointer-events-auto glass-nav rounded-full pl-3.5 pr-4 py-2 inline-flex items-center gap-2 text-[#111111] font-display font-semibold text-sm tracking-tight shrink-0"
+            className="pointer-events-auto glass-nav rounded-full pl-3.5 pr-4 py-2 inline-flex items-center gap-2 text-[var(--ink-primary)] font-display font-semibold text-sm tracking-tight shrink-0"
           >
             <BrandMark className="h-[18px] w-auto" />
             <span>{AGENCY_CONFIG.name}</span>
@@ -83,11 +87,11 @@ export function MobileNav() {
               className={[
                 'h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors',
                 pathname === '/about'
-                  ? 'bg-white/80 text-[#111111] shadow-xs'
-                  : 'text-[#2C2B28]',
+                  ? 'bg-[var(--glass-nav-active-pill)] text-[var(--ink-primary)] shadow-xs'
+                  : 'text-[var(--ink-nav-idle)]',
               ].join(' ')}
             >
-              <Users className="w-3.5 h-3.5 text-[#111111]" strokeWidth={1.85} />
+              <Users className="w-3.5 h-3.5" strokeWidth={1.85} />
               <span>About</span>
             </Link>
 
@@ -123,7 +127,7 @@ export function MobileNav() {
                     opacity: 0,
                     transition: { duration: 0.22, ease: [0.4, 0, 1, 1] },
                   }}
-                  className="absolute inset-0 bg-black/18"
+                  className="absolute inset-0 bg-black/25"
                   aria-hidden="true"
                 />
 
@@ -148,94 +152,94 @@ export function MobileNav() {
                   style={{ bottom: 'calc(5.6rem + env(safe-area-inset-bottom))' }}
                   className="absolute inset-x-4 max-w-md mx-auto glass-nav glass-nav-scrolled rounded-[26px] p-3.5 will-change-transform"
                 >
-              {/* Search Input */}
-              <div className="relative flex items-center">
-                <Search
-                  className="w-4 h-4 text-[#FF5A1F] absolute left-3.5 pointer-events-none"
-                  strokeWidth={2}
-                />
-                <input
-                  ref={inputRef}
-                  type="text"
-                  inputMode="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search services, builds, WhatsApp..."
-                  aria-label="Search BetterConnect by keyword"
-                  className="w-full rounded-2xl bg-white/88 border border-white/95 pl-10 pr-9 py-2.5 text-sm text-[#111111] placeholder:text-[#6E6B64] focus:outline-none focus:border-[#FF5A1F]"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    onClick={() => setQuery('')}
-                    aria-label="Clear search"
-                    className="absolute right-2.5 w-6 h-6 rounded-full bg-black/8 flex items-center justify-center text-[#111111]"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                )}
-              </div>
-
-              {/* Minimal Quick Tags */}
-              <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
-                {COMPACT_SEARCH_TAGS.map((tag) => {
-                  const active = query.toLowerCase() === tag.toLowerCase();
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => setQuery(active ? '' : tag)}
-                      className={[
-                        'px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors',
-                        active
-                          ? 'bg-[#111111] text-[#F7F6F2]'
-                          : 'bg-white/75 text-[#111111] border border-black/8',
-                      ].join(' ')}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Clean Single-Line Clickable Results */}
-              <div className="mt-2.5 max-h-[38vh] overflow-y-auto space-y-1.5">
-                {results.length > 0 ? (
-                  results.map((entry) => (
-                    <button
-                      key={entry.id}
-                      type="button"
-                      onClick={() => handleSelectEntry(entry)}
-                      className="w-full text-left rounded-2xl bg-white/88 hover:bg-white border border-white/95 px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors"
-                    >
-                      <span className="text-sm font-medium text-[#111111] truncate">
-                        {entry.title}
-                      </span>
-                      <span className="inline-flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[#EFECE4] text-[#4D4B46]">
-                          {entry.kind}
-                        </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5A1F]" strokeWidth={2} />
-                      </span>
-                    </button>
-                  ))
-                ) : (
-                  <div className="rounded-2xl bg-white/85 p-4 text-center">
-                    <p className="text-xs text-[#4D4B46]">No match for “{query}”.</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsSearchOpen(false);
-                        navigate('/contact');
-                      }}
-                      className="mt-2 glass-pill-dark rounded-full px-4 py-1.5 text-xs font-medium inline-flex items-center gap-1.5"
-                    >
-                      <span>Ask BetterConnect</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                  {/* Search Input */}
+                  <div className="relative flex items-center">
+                    <Search
+                      className="w-4 h-4 text-[#FF5A1F] absolute left-3.5 pointer-events-none"
+                      strokeWidth={2}
+                    />
+                    <input
+                      ref={inputRef}
+                      type="text"
+                      inputMode="search"
+                      value={query}
+                      onChange={(e) => setQuery(e.target.value)}
+                      placeholder="Search services, builds, WhatsApp..."
+                      aria-label="Search BetterConnect by keyword"
+                      className="w-full rounded-2xl bg-[var(--bg-input)] border border-[var(--border-hairline)] pl-10 pr-9 py-2.5 text-sm text-[var(--ink-primary)] placeholder:text-[var(--ink-muted)] focus:outline-none focus:border-[#FF5A1F]"
+                    />
+                    {query && (
+                      <button
+                        type="button"
+                        onClick={() => setQuery('')}
+                        aria-label="Clear search"
+                        className="absolute right-2.5 w-6 h-6 rounded-full bg-[var(--bg-surface-muted)] flex items-center justify-center text-[var(--ink-primary)]"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
-                )}
-              </div>
+
+                  {/* Minimal Quick Tags */}
+                  <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                    {COMPACT_SEARCH_TAGS.map((tag) => {
+                      const active = query.toLowerCase() === tag.toLowerCase();
+                      return (
+                        <button
+                          key={tag}
+                          type="button"
+                          onClick={() => setQuery(active ? '' : tag)}
+                          className={[
+                            'px-3 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition-colors',
+                            active
+                              ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                              : 'bg-[var(--bg-input)] text-[var(--ink-primary)] border border-[var(--border-hairline)]',
+                          ].join(' ')}
+                        >
+                          {tag}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Clean Single-Line Clickable Results */}
+                  <div className="mt-2.5 max-h-[38vh] overflow-y-auto space-y-1.5">
+                    {results.length > 0 ? (
+                      results.map((entry) => (
+                        <button
+                          key={entry.id}
+                          type="button"
+                          onClick={() => handleSelectEntry(entry)}
+                          className="w-full text-left rounded-2xl bg-[var(--bg-input)] border border-[var(--border-hairline)] px-3.5 py-2.5 flex items-center justify-between gap-3 transition-colors"
+                        >
+                          <span className="text-sm font-medium text-[var(--ink-primary)] truncate">
+                            {entry.title}
+                          </span>
+                          <span className="inline-flex items-center gap-2 shrink-0">
+                            <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-[var(--bg-surface-muted)] text-[var(--ink-secondary)]">
+                              {entry.kind}
+                            </span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#FF5A1F]" strokeWidth={2} />
+                          </span>
+                        </button>
+                      ))
+                    ) : (
+                      <div className="rounded-2xl bg-[var(--bg-input)] p-4 text-center">
+                        <p className="text-xs text-[var(--ink-secondary)]">No match for “{query}”.</p>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsSearchOpen(false);
+                            navigate('/contact');
+                          }}
+                          className="mt-2 glass-pill-dark rounded-full px-4 py-1.5 text-xs font-medium inline-flex items-center gap-1.5"
+                        >
+                          <span>Ask BetterConnect</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </motion.section>
               </motion.div>
             )}
@@ -243,19 +247,20 @@ export function MobileNav() {
           document.body,
         )}
 
-      {/* Bottom Floating Liquid Glass Dock (3 Icon-Only Tabs + Separate Search Button) */}
+      {/* Bottom Floating Dock: 4-Icon Main Pill (Home, Services, Work, Search) + Separate Dark Mode Circle */}
       <nav
         aria-label="Mobile navigation"
         style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
         className="lg:hidden fixed inset-x-0 z-50 px-4 pointer-events-none"
       >
-        <div className="flex items-center justify-center gap-3 max-w-sm mx-auto">
+        <div className="flex items-center justify-center gap-2.5 max-w-sm mx-auto">
           <div className="pointer-events-auto glass-nav rounded-full p-1.5 flex items-center gap-1">
             {DOCK_ITEMS.map(({ to, label, Icon }) => {
               const isActive =
-                to === '/'
+                !isSearchOpen &&
+                (to === '/'
                   ? pathname === '/'
-                  : pathname === to || (to === '/work' && pathname.startsWith('/work/'));
+                  : pathname === to || (to === '/work' && pathname.startsWith('/work/')));
 
               return (
                 <Link
@@ -264,15 +269,17 @@ export function MobileNav() {
                   aria-label={label}
                   title={label}
                   className={[
-                    'relative z-10 w-14 h-11 rounded-full flex items-center justify-center transition-colors',
-                    isActive ? 'text-[#111111]' : 'text-[#4D4B46]',
+                    'relative z-10 w-12 h-11 rounded-full flex items-center justify-center transition-colors',
+                    isActive
+                      ? 'text-[var(--ink-primary)]'
+                      : 'text-[var(--ink-secondary)]',
                   ].join(' ')}
                 >
                   {isActive && (
                     <motion.span
                       layoutId="mobile-dock-active-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-white/75 border border-white/95 shadow-[0_2px_10px_-2px_rgba(17,17,17,0.14),inset_0_1px_0_rgba(255,255,255,0.95)]"
+                      className="absolute inset-0 -z-10 rounded-full bg-[var(--glass-nav-active-pill)] border border-[var(--glass-nav-active-border)] shadow-[0_2px_10px_-2px_rgba(17,17,17,0.14)]"
                     />
                   )}
                   <Icon className="w-5 h-5" strokeWidth={isActive ? 2.1 : 1.75} />
@@ -285,28 +292,47 @@ export function MobileNav() {
                 </Link>
               );
             })}
+
+            {/* Search integrated as 4th icon button in the main pill */}
+            <button
+              type="button"
+              onClick={() => setIsSearchOpen((prev) => !prev)}
+              aria-expanded={isSearchOpen}
+              aria-label={isSearchOpen ? 'Close search' : 'Search services and builds'}
+              title="Search"
+              className={[
+                'relative z-10 w-12 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer',
+                isSearchOpen
+                  ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
+                  : 'text-[var(--ink-secondary)]',
+              ].join(' ')}
+            >
+              {isSearchOpen ? (
+                <X className="w-5 h-5" strokeWidth={2} />
+              ) : (
+                <>
+                  <Search className="w-5 h-5" strokeWidth={1.85} />
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] absolute top-2.5 right-2.5"
+                  />
+                </>
+              )}
+            </button>
           </div>
 
+          {/* Separate Dark Mode Toggle Button */}
           <button
             type="button"
-            onClick={() => setIsSearchOpen((prev) => !prev)}
-            aria-expanded={isSearchOpen}
-            aria-label={isSearchOpen ? 'Close search' : 'Search services and builds'}
-            className={[
-              'pointer-events-auto glass-nav rounded-full w-14 h-14 flex items-center justify-center relative cursor-pointer transition-transform active:scale-95',
-              isSearchOpen ? 'glass-nav-active-dark' : 'text-[#111111]',
-            ].join(' ')}
+            onClick={toggleTheme}
+            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={isDark ? 'Light mode' : 'Dark mode'}
+            className="pointer-events-auto glass-nav rounded-full w-14 h-14 flex items-center justify-center text-[var(--ink-primary)] cursor-pointer transition-transform active:scale-95"
           >
-            {isSearchOpen ? (
-              <X className="w-5 h-5" strokeWidth={2} />
+            {isDark ? (
+              <Sun className="w-5 h-5 text-[#FF5A1F]" strokeWidth={1.9} />
             ) : (
-              <>
-                <Search className="w-5 h-5" strokeWidth={1.9} />
-                <span
-                  aria-hidden="true"
-                  className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] absolute top-3 right-3"
-                />
-              </>
+              <Moon className="w-5 h-5" strokeWidth={1.9} />
             )}
           </button>
         </div>

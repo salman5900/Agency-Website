@@ -12,7 +12,7 @@ function MobileOpsConsole({ className = '' }: { className?: string }) {
     <div
       className={[
         'relative w-full h-full overflow-hidden flex items-center justify-center p-4 pb-14',
-        'bg-gradient-to-br from-[#F4F2EC] via-[#EAE6DC] to-[#DFDAD0]',
+        'bg-[var(--bg-surface-muted)]',
         className,
       ].join(' ')}
     >
@@ -72,6 +72,7 @@ export function BuildVisual({
       <img
         src={build.image}
         alt={build.imageAlt}
+        decoding="async"
         className={['w-full h-full object-cover object-center', className].join(' ')}
       />
     );
@@ -91,14 +92,14 @@ export function BuildVisual({
         className={[
           'hidden sm:flex relative w-full h-full overflow-hidden items-center justify-center p-6',
           compact ? 'pb-20 pt-8' : '',
-          'bg-gradient-to-br from-[#F4F2EC] via-[#EAE6DC] to-[#DFDAD0]',
+          'bg-[var(--bg-surface-muted)]',
           className,
         ].join(' ')}
       >
-        {/* Subtle architectural daylight beam matching the studio renders */}
+        {/* Subtle studio light highlight without expensive blur filter */}
         <div
           aria-hidden="true"
-          className="absolute -top-12 -left-10 w-64 h-80 bg-white/45 rotate-12 blur-2xl pointer-events-none"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_22%_18%,rgba(255,255,255,0.22),transparent_58%)] pointer-events-none"
         />
 
         {/* Matte-black floating tablet/console frame */}
@@ -185,8 +186,8 @@ export function BuildVisual({
           <div className="hidden sm:flex absolute right-6 bottom-12 glass-window-strong rounded-2xl px-3.5 py-2.5 items-center gap-2.5 shadow-lg">
             <span className="w-2 h-2 rounded-full bg-[#FF5A1F]" />
             <div className="text-[11px] leading-tight">
-              <div className="font-semibold text-[#111111]">Dispatch Synced</div>
-              <div className="text-[#4D4B46]">3 warehouses</div>
+              <div className="font-semibold text-[var(--ink-primary)]">Dispatch Synced</div>
+              <div className="text-[var(--ink-secondary)]">3 warehouses</div>
             </div>
           </div>
         )}

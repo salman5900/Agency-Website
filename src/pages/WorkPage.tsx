@@ -26,10 +26,10 @@ export function WorkPage() {
             transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
             className="lg:col-span-7"
           >
-            <h1 className="font-display text-[2.25rem] lg:text-[3.25rem] leading-[1.06] font-semibold text-[#111111]">
+            <h1 className="font-display text-[2.25rem] lg:text-[3.25rem] leading-[1.06] font-semibold text-[var(--ink-primary)]">
               Featured Builds
             </h1>
-            <p className="mt-3.5 lg:mt-4 text-[0.95rem] lg:text-base leading-relaxed text-[#4D4B46] max-w-2xl">
+            <p className="mt-3.5 lg:mt-4 text-[0.95rem] lg:text-base leading-relaxed text-[var(--ink-secondary)] max-w-2xl">
               Three template Featured Builds structured around the exact problems small
               businesses bring to us. Ready to swap with your live shipped projects and links.
             </p>
@@ -56,15 +56,15 @@ export function WorkPage() {
                     className={[
                       'relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
                       isActive
-                        ? 'text-[#F7F6F2]'
-                        : 'text-[#4D4B46] hover:text-[#111111]',
+                        ? 'text-[var(--bg-canvas)]'
+                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]',
                     ].join(' ')}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="work-filter-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-[#111111]"
+                        className="absolute inset-0 -z-10 rounded-full bg-[var(--ink-primary)]"
                       />
                     )}
                     {filter}
@@ -93,7 +93,7 @@ export function WorkPage() {
               >
                 <div
                   className={[
-                    'lg:col-span-6 h-[240px] lg:h-[340px] bg-[#EFECE4] overflow-hidden',
+                    'lg:col-span-6 h-[240px] lg:h-[340px] bg-[var(--bg-surface-muted)] overflow-hidden',
                     idx % 2 === 1 ? 'lg:order-2' : '',
                   ].join(' ')}
                 >
@@ -105,18 +105,18 @@ export function WorkPage() {
 
                 <div className="lg:col-span-6 p-6 lg:p-9 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-xs font-medium text-[#4D4B46]">
+                    <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
                       <span>{build.clientType}</span>
-                      <span className="inline-flex items-center gap-1.5 text-[#111111]">
+                      <span className="inline-flex items-center gap-1.5 text-[var(--ink-primary)]">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
                         {build.category}
                       </span>
                     </div>
 
-                    <h2 className="mt-3 lg:mt-4 font-display text-2xl lg:text-3xl font-semibold text-[#111111]">
+                    <h2 className="mt-3 lg:mt-4 font-display text-2xl lg:text-3xl font-semibold text-[var(--ink-primary)]">
                       {build.title}
                     </h2>
-                    <p className="mt-2.5 lg:mt-3 text-sm lg:text-[0.96rem] leading-relaxed text-[#4D4B46]">
+                    <p className="mt-2.5 lg:mt-3 text-sm lg:text-[0.96rem] leading-relaxed text-[var(--ink-secondary)]">
                       {build.summary}
                     </p>
 
@@ -124,7 +124,7 @@ export function WorkPage() {
                       {build.stack.map((tech) => (
                         <span
                           key={tech}
-                          className="rounded-full bg-[#EFECE4] px-3 py-1 text-xs font-medium text-[#111111]"
+                          className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)]"
                         >
                           {tech}
                         </span>
@@ -132,9 +132,9 @@ export function WorkPage() {
                     </div>
                   </div>
 
-                  <div className="mt-6 lg:mt-7 pt-4 lg:pt-5 border-t border-black/8 flex items-center justify-between gap-3">
-                    <span className="text-xs font-medium text-[#6E6B64]">{build.metricsLabel}</span>
-                    <span className="glass-pill-dark rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#FF5A1F] transition-colors shrink-0">
+                  <div className="mt-6 lg:mt-7 pt-4 lg:pt-5 border-t border-[var(--border-hairline)] flex items-center justify-between gap-3">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">{build.metricsLabel}</span>
+                    <span className="glass-pill-dark rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors shrink-0">
                       <span>Inspect Build</span>
                       <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
                     </span>

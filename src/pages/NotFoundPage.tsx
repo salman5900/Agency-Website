@@ -6,10 +6,10 @@ export function NotFoundPage() {
     <div className="pt-28 lg:pt-44 pb-20 lg:pb-24 max-w-3xl mx-auto px-5 lg:px-8 text-center">
       <div className="glass-window rounded-[24px] lg:rounded-[28px] p-8 lg:p-12">
         <div className="text-sm font-semibold text-[#FF5A1F] tabular-nums">404</div>
-        <h1 className="mt-2 font-display text-3xl lg:text-4xl font-semibold text-[#111111]">
+        <h1 className="mt-2 font-display text-3xl lg:text-4xl font-semibold text-[var(--ink-primary)]">
           This page doesn’t exist
         </h1>
-        <p className="mt-3 text-sm lg:text-base text-[#4D4B46] max-w-md mx-auto">
+        <p className="mt-3 text-sm lg:text-base text-[var(--ink-secondary)] max-w-md mx-auto">
           The link may have moved or been typed incorrectly. Head back home or browse our
           Featured Builds.
         </p>

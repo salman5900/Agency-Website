@@ -5,8 +5,8 @@
 **BetterConnect** is the official website for a five-person software agency based in **Kerala, India** that builds international-quality web applications, mobile apps, and custom business software for small businesses, local firms, small agencies, and growing startups.
 
 It is a **100% frontend website** (no custom server or database required) built with React and TypeScript, designed from the ground up with two carefully tailored experiences:
-- **Desktop (`1024px` and wider)**: A spacious, editorial layout with a floating frosted-glass navigation bar, a panoramic curved product showcase carousel, and interactive service tabs.
-- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, an icon-only floating glass bottom dock, and an upward-animating **keyword Search bar** that lets visitors jump straight to services, builds, or WhatsApp in two taps.
+- **Desktop (`1024px` and wider)**: A spacious, editorial layout with a floating frosted-glass navigation bar, a panoramic curved product showcase carousel, interactive service tabs, and **Dark Mode** toggles in the Footer and About page.
+- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, a **4-icon Liquid Glass bottom dock** (`Home`, `Services`, `Work`, `Search`) paired with a separate circular **Dark Mode toggle**, native refresh-rate scrolling (`backdrop-filter` disabled on scrolling cards), pinch-zoom lock, and an upward-animating keyword Search bar.
 
 > **Live Website:** [https://thebetterconnect.com/](https://thebetterconnect.com/)
 
@@ -81,7 +81,7 @@ Gives prospective clients multiple easy ways to reach out: a clean 4-field **Inq
 
 ## Design & Engineering Highlights
 
-- **Warm Off-White, Black & Subtle Orange Palette**: Uses an alabaster off-white canvas (`#F7F6F2`), crisp ink black (`#111111`), and deliberate orange (`#FF5A1F`) accents across active dots, focus states, and primary calls to action.
+- **Warm Off-White & Dark Obsidian Palette**: Defaults to an alabaster off-white canvas (`#F7F6F2`) with crisp ink (`#111111`), switches seamlessly to deep obsidian (`#0D0D0F`) with an adapted off-white & orange `BC` emblem (`betterconnect-mark-dark.png`) in **Dark Mode**, and preserves deliberate orange (`#FF5A1F`) accents across active dots, focus states, and primary calls to action.
 - **Apple-Inspired Liquid Glass Chrome**: Floating navbars, buttons, and cards use translucent frosted glass gradients (`backdrop-filter: blur(...) saturate(...)`) with specular inner rim highlights.
 - **Smooth Animations on All Hardware**: Powered by `motion` (`motion/react`), scroll reveals animate **only `transform` and `opacity`** (never expensive animated blur filters) and wait until sections reach the comfortable lower-middle reading zone (`margin: '0px 0px -18% 0px'`) before stepping in sequentially—keeping scrolling smooth even on budget laptops and phones.
 - **Strict Desktop/Mobile Isolation**: Desktop (`>= 1024px`) and Mobile (`< 1024px`) navigation, hero carousels, and Service Pillar interactions are separated cleanly so tuning mobile never breaks desktop.
@@ -93,10 +93,9 @@ Gives prospective clients multiple easy ways to reach out: a clean 4-field **Inq
 
 Almost everything a team member or business owner needs to update lives in **one file**: **[`src/data/agency.ts`](src/data/agency.ts)**.
 
-1. **Receive Contact Form Emails**:
-   - Sign up for a free static form endpoint on [Web3Forms](https://web3forms.com/) or [Formspree](https://formspree.io/).
-   - Paste your endpoint URL into `AGENCY_CONFIG.inquiryEndpoint` in `src/data/agency.ts` (or set `VITE_FORM_ENDPOINT` in your environment / GitHub Actions secrets).
-   - *Until an endpoint is added, the form safely runs in **Prototype Mode** with a one-click pre-filled `mailto:` fallback.*
+1. **Contact Form & Zoho Business Mail (`contact@thebetterconnect.com`)**:
+   - Client inquiries submit to `AGENCY_CONFIG.inquiryEndpoint` (`https://formsubmit.co/ajax/contact@thebetterconnect.com`) and direct email links point to `AGENCY_CONFIG.contactEmail` (`contact@thebetterconnect.com`).
+   - Can later be pointed to Web3Forms or Formspree via `AGENCY_CONFIG.inquiryEndpoint` in `src/data/agency.ts` (or `VITE_FORM_ENDPOINT`).
 2. **Update WhatsApp, Instagram & Email Links**:
    - Edit `AGENCY_CONFIG.contactEmail`, `AGENCY_CONFIG.whatsappHref`, `AGENCY_CONFIG.instagramHref`, and `DIRECT_CHANNELS` inside `src/data/agency.ts`.
 3. **Swap in Real Projects & Team Bios**:

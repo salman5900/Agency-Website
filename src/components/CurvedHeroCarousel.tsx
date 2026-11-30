@@ -50,7 +50,7 @@ export function CurvedHeroCarousel() {
       className="carousel-viewport relative w-full overflow-hidden select-none"
       aria-label="Featured product showcase carousel"
     >
-      {/* Top concave arc mask matching #F7F6F2 canvas */}
+      {/* Top concave arc mask matching active theme canvas */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 84"
@@ -59,12 +59,12 @@ export function CurvedHeroCarousel() {
       >
         <path
           d="M 0 0 L 1440 0 L 1440 8 Q 720 78 0 8 Z"
-          fill="#F7F6F2"
+          fill="var(--bg-canvas)"
         />
         <path
           d="M 0 8 Q 720 78 1440 8"
           fill="none"
-          stroke="rgba(17,17,17,0.07)"
+          stroke="var(--border-hairline)"
           strokeWidth="1.25"
         />
       </svg>
@@ -75,7 +75,7 @@ export function CurvedHeroCarousel() {
           <Link
             key={`${panel.key}-${index}`}
             to={`/work/${panel.build.slug}`}
-            className="group relative block shrink-0 w-[460px] h-[410px] mx-2.5 overflow-hidden bg-[#EFECE4] focus-visible:outline-none"
+            className="group relative block shrink-0 w-[460px] h-[410px] mx-2.5 overflow-hidden bg-[var(--bg-surface-muted)] focus-visible:outline-none"
           >
             <BuildVisual
               build={panel.build}
@@ -83,23 +83,23 @@ export function CurvedHeroCarousel() {
               className="transition-transform duration-700 ease-out group-hover:scale-[1.035]"
             />
 
-            {/* Subtle dark gradient vignette only at bottom center for pill legibility */}
             <div
               aria-hidden="true"
               className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/35 via-black/10 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-100"
             />
 
-            {/* Floating glass label positioned safely inside the curved visible band */}
             <div className="absolute bottom-14 left-5 right-5 flex items-center justify-between gap-3">
-              <div className="glass-window-strong rounded-full px-4 py-2 flex items-center gap-2.5 max-w-[78%]">
+              <div className="carousel-card-surface rounded-full px-4 py-2 flex items-center gap-2.5 max-w-[78%]">
                 <span className="w-2 h-2 rounded-full bg-[#FF5A1F] shrink-0" aria-hidden="true" />
-                <span className="text-xs font-semibold text-[#111111] truncate">
+                <span className="text-xs font-semibold text-[var(--ink-primary)] truncate">
                   {panel.build.title}
                 </span>
-                <span className="text-xs text-[#4D4B46] truncate">· {panel.badgeText}</span>
+                <span className="text-xs text-[var(--ink-secondary)] truncate">
+                  · {panel.badgeText}
+                </span>
               </div>
 
-              <span className="glass-pill-dark rounded-full w-9 h-9 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#FF5A1F]">
+              <span className="carousel-card-arrow rounded-full w-9 h-9 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:bg-[#FF5A1F] group-hover:text-white">
                 <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
               </span>
             </div>
@@ -107,7 +107,7 @@ export function CurvedHeroCarousel() {
         ))}
       </div>
 
-      {/* Bottom concave arc mask matching #F7F6F2 canvas */}
+      {/* Bottom concave arc mask matching active theme canvas */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 84"
@@ -116,12 +116,12 @@ export function CurvedHeroCarousel() {
       >
         <path
           d="M 0 84 L 1440 84 L 1440 76 Q 720 6 0 76 Z"
-          fill="#F7F6F2"
+          fill="var(--bg-canvas)"
         />
         <path
           d="M 0 76 Q 720 6 1440 76"
           fill="none"
-          stroke="rgba(17,17,17,0.07)"
+          stroke="var(--border-hairline)"
           strokeWidth="1.25"
         />
       </svg>
