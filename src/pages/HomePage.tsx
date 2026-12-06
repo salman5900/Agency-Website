@@ -28,6 +28,7 @@ import {
   SERVICE_PILLARS,
   TEAM_MEMBERS,
 } from '../data/agency';
+import { TeamIcon } from '../components/TeamIcon';
 
 const PILLAR_ICONS = {
   'web-apps': Globe,
@@ -120,13 +121,13 @@ export function HomePage() {
                   <span
                     key={member.id}
                     className={[
-                      'w-7 h-7 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center text-[10px] font-semibold',
+                      'w-7 h-7 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center',
                       index === 0
                         ? 'bg-[#FF5A1F] text-white'
                         : 'bg-[#232328] text-[#F5F4EE]',
                     ].join(' ')}
                   >
-                    {member.initials}
+                    <TeamIcon iconKey={member.iconKey} className="w-3.5 h-3.5" strokeWidth={2} />
                   </span>
                 ))}
               </div>
@@ -134,7 +135,7 @@ export function HomePage() {
                 <div className="text-xs font-semibold text-[var(--ink-primary)]">
                   Team of {AGENCY_CONFIG.teamSize} · {AGENCY_CONFIG.location}
                 </div>
-                <div className="text-[11px] text-[var(--ink-secondary)]">Meet the builders</div>
+                <div className="text-[11px] text-[var(--ink-secondary)]">Meet the founders</div>
               </div>
             </Link>
           </div>
@@ -192,11 +193,11 @@ export function HomePage() {
                 <span
                   key={member.id}
                   className={[
-                    'w-6 h-6 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center text-[9px] font-semibold',
+                    'w-6 h-6 rounded-full border-2 border-[var(--bg-canvas)] flex items-center justify-center',
                     index === 0 ? 'bg-[#FF5A1F] text-white' : 'bg-[#232328] text-[#F5F4EE]',
                   ].join(' ')}
                 >
-                  {member.initials}
+                  <TeamIcon iconKey={member.iconKey} className="w-3 h-3" strokeWidth={2} />
                 </span>
               ))}
             </div>
@@ -204,7 +205,7 @@ export function HomePage() {
               <div className="text-xs font-semibold text-[var(--ink-primary)]">
                 Team of {AGENCY_CONFIG.teamSize} · {AGENCY_CONFIG.location}
               </div>
-              <div className="text-[11px] text-[var(--ink-secondary)]">Meet the builders</div>
+              <div className="text-[11px] text-[var(--ink-secondary)]">Meet the founders</div>
             </div>
           </Link>
         </div>
@@ -237,7 +238,7 @@ export function HomePage() {
               {
                 title: 'Built for everyday teams, not tech jargon',
                 detail:
-                  'You talk directly to the five people designing and shipping your product. We translate business goals into clear screens anyone on your staff can learn in minutes.',
+                  'You talk directly to the five co-founders running your project. We translate business goals into clear screens anyone on your staff can learn in minutes.',
               },
               {
                 title: 'Designed for desktop and mobile clarity',

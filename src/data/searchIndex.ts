@@ -37,10 +37,18 @@ const PAGE_ENTRIES: SearchEntry[] = [
   {
     id: 'page-services',
     title: 'Services & Process',
-    subtitle: '4 Service Pillars, Discover → Build → Launch & custom quotes',
+    subtitle: '4 Service Pillars and our Discover → Build → Launch process',
     kind: 'Page',
     to: '/services',
-    keywords: ['services', 'pricing', 'quote', 'cost', 'process', 'discover', 'launch', 'capabilities'],
+    keywords: ['services', 'process', 'discover', 'launch', 'capabilities'],
+  },
+  {
+    id: 'page-pricing',
+    title: 'Pricing',
+    subtitle: 'Pick a service, add extras, see your estimate instantly',
+    kind: 'Page',
+    to: '/pricing',
+    keywords: ['pricing', 'price', 'cost', 'estimate', 'quote', 'rupees', 'hosting', 'domain', 'vps', 'maintenance', 'ai', 'marketing'],
   },
   {
     id: 'page-work',
@@ -52,11 +60,11 @@ const PAGE_ENTRIES: SearchEntry[] = [
   },
   {
     id: 'page-about',
-    title: 'About & Team of Five',
-    subtitle: 'Kerala roots, studio principles & 5 builders',
+    title: 'About & Co-Founders',
+    subtitle: 'Kerala roots, studio principles & our 5 Co-Founders',
     kind: 'Page',
     to: '/about',
-    keywords: ['about', 'team', 'five', 'kerala', 'founders', 'builders', 'story'],
+    keywords: ['about', 'team', 'five', 'kerala', 'founders', 'co-founders', 'ceo', 'sales', 'marketing', 'finance', 'salman', 'lashan', 'abi', 'fadhi', 'sinan', 'story'],
   },
   {
     id: 'page-contact',

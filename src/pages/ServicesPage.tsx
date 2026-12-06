@@ -34,15 +34,15 @@ export function ServicesPage() {
             className="lg:col-span-5"
           >
             <p className="text-[0.95rem] lg:text-base leading-relaxed text-[var(--ink-secondary)]">
-              Every engagement is scoped on a custom-quote basis around what moves the needle for
-              your team—never locked behind rigid agency packages.
+              Every project starts from a clear, honest price and is then shaped around what moves
+              the needle for your team. Never locked behind rigid agency packages.
             </p>
             <div className="mt-5">
               <Link
-                to="/contact"
+                to="/pricing"
                 className="glass-pill-orange rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2"
               >
-                <span>Request a Custom Quote</span>
+                <span>See pricing</span>
                 <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
               </Link>
             </div>

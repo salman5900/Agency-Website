@@ -3,12 +3,14 @@ import { createPortal } from 'react-dom';
 import {
   ArrowUpRight,
   Briefcase,
+  Ellipsis,
   Home,
   Layers,
   Moon,
   Search,
   Send,
   Sun,
+  Tag,
   Users,
   X,
 } from 'lucide-react';
@@ -23,6 +25,7 @@ const DOCK_ITEMS = [
   { to: '/', label: 'Home', Icon: Home },
   { to: '/services', label: 'Services', Icon: Layers },
   { to: '/work', label: 'Work', Icon: Briefcase },
+  { to: '/pricing', label: 'Pricing', Icon: Tag },
 ] as const;
 
 const COMPACT_SEARCH_TAGS = ['Web Apps', 'Mobile', 'Ops', 'WhatsApp'] as const;
@@ -32,6 +35,7 @@ export function MobileNav() {
   const navigate = useNavigate();
   const { isDark, toggleTheme } = useTheme();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -39,7 +43,19 @@ export function MobileNav() {
 
   useEffect(() => {
     setIsSearchOpen(false);
+    setIsMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMenuOpen]);
 
   useEffect(() => {
     if (!isSearchOpen) return;
@@ -79,29 +95,121 @@ export function MobileNav() {
             <span>{AGENCY_CONFIG.name}</span>
           </Link>
 
-          <div className="pointer-events-auto glass-nav rounded-full p-1 inline-flex items-center gap-1 shrink-0">
-            <Link
-              to="/about"
-              aria-label="About"
-              title="About"
-              className={[
-                'h-8 px-3 rounded-full text-xs font-medium inline-flex items-center gap-1.5 transition-colors',
-                pathname === '/about'
-                  ? 'bg-[var(--glass-nav-active-pill)] text-[var(--ink-primary)] shadow-xs'
-                  : 'text-[var(--ink-nav-idle)]',
-              ].join(' ')}
-            >
-              <Users className="w-3.5 h-3.5" strokeWidth={1.85} />
-              <span>About</span>
-            </Link>
+          <div className="relative pointer-events-auto shrink-0">
+            <div className="glass-nav rounded-full p-1 inline-flex items-center gap-1">
+              <Link
+                to="/contact"
+                aria-label="Start a project"
+                title="Start a project"
+                className={[
+                  'relative h-9 w-9 rounded-full inline-flex items-center justify-center shrink-0 transition-colors',
+                  pathname === '/contact'
+                    ? 'bg-[var(--glass-nav-active-pill)] text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-secondary)]',
+                ].join(' ')}
+              >
+                <Send className="w-4 h-4" strokeWidth={pathname === '/contact' ? 2.1 : 1.75} />
+                {pathname === '/contact' && (
+                  <span
+                    aria-hidden="true"
+                    className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] absolute bottom-1"
+                  />
+                )}
+              </Link>
 
-            <Link
-              to="/contact"
-              className="glass-pill-orange rounded-full h-8 px-3.5 text-xs font-medium inline-flex items-center gap-1.5 shrink-0"
-            >
-              <Send className="w-3 h-3" strokeWidth={2} />
-              <span>Start</span>
-            </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsSearchOpen(false);
+                  setIsMenuOpen((prev) => !prev);
+                }}
+                aria-haspopup="menu"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-more-menu"
+                aria-label={isMenuOpen ? 'Close menu' : 'More options'}
+                title="More"
+                className={[
+                  'h-9 w-9 rounded-full inline-flex items-center justify-center cursor-pointer transition-colors',
+                  isMenuOpen
+                    ? 'bg-[var(--glass-nav-active-pill)] text-[var(--ink-primary)]'
+                    : 'text-[var(--ink-nav-idle)]',
+                ].join(' ')}
+              >
+                <Ellipsis className="w-5 h-5" strokeWidth={2} />
+              </button>
+            </div>
+
+            <AnimatePresence>
+              {isMenuOpen && (
+                <>
+                  {/* Tap anywhere outside to dismiss */}
+                  <button
+                    type="button"
+                    aria-label="Close menu"
+                    tabIndex={-1}
+                    onClick={() => setIsMenuOpen(false)}
+                    className="fixed inset-0 -z-10 cursor-default"
+                  />
+                  <motion.div
+                    id="mobile-more-menu"
+                    role="menu"
+                    aria-label="More options"
+                    initial={{ opacity: 0, y: -6, scale: 0.96 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: { duration: 0.22, ease: [0.16, 1, 0.3, 1] },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -4,
+                      scale: 0.97,
+                      transition: { duration: 0.15, ease: [0.4, 0, 1, 1] },
+                    }}
+                    style={{ transformOrigin: 'top right' }}
+                    className="absolute right-0 top-full mt-2 w-56 glass-nav glass-nav-scrolled rounded-[22px] p-1.5"
+                  >
+                    <Link
+                      to="/about"
+                      role="menuitem"
+                      onClick={() => setIsMenuOpen(false)}
+                      className={[
+                        'flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-medium transition-colors',
+                        pathname === '/about'
+                          ? 'bg-[var(--glass-nav-active-pill)] text-[var(--ink-primary)]'
+                          : 'text-[var(--ink-primary)] active:bg-[var(--glass-nav-active-pill)]',
+                      ].join(' ')}
+                    >
+                      <Users className="w-4 h-4 text-[#FF5A1F]" strokeWidth={1.85} />
+                      <span>About</span>
+                    </Link>
+
+                    <div
+                      aria-hidden="true"
+                      className="my-1 mx-3 h-px bg-[var(--border-hairline)]"
+                    />
+
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        toggleTheme();
+                        setIsMenuOpen(false);
+                      }}
+                      className="w-full flex items-center gap-3 rounded-2xl px-3.5 py-3 text-sm font-medium text-[var(--ink-primary)] cursor-pointer active:bg-[var(--glass-nav-active-pill)] transition-colors"
+                    >
+                      {isDark ? (
+                        <Sun className="w-4 h-4 text-[#FF5A1F]" strokeWidth={1.85} />
+                      ) : (
+                        <Moon className="w-4 h-4 text-[#FF5A1F]" strokeWidth={1.85} />
+                      )}
+                      <span>{isDark ? 'Light mode' : 'Dark mode'}</span>
+                    </button>
+                  </motion.div>
+                </>
+              )}
+            </AnimatePresence>
           </div>
         </div>
       </header>
@@ -247,7 +355,7 @@ export function MobileNav() {
           document.body,
         )}
 
-      {/* Bottom Floating Dock: 4-Icon Main Pill (Home, Services, Work, Search) + Separate Dark Mode Circle */}
+      {/* Bottom Floating Dock: 4-Icon Main Pill (Home, Services, Work, Pricing) + single floating Search button */}
       <nav
         aria-label="Mobile navigation"
         style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
@@ -292,47 +400,33 @@ export function MobileNav() {
                 </Link>
               );
             })}
-
-            {/* Search integrated as 4th icon button in the main pill */}
-            <button
-              type="button"
-              onClick={() => setIsSearchOpen((prev) => !prev)}
-              aria-expanded={isSearchOpen}
-              aria-label={isSearchOpen ? 'Close search' : 'Search services and builds'}
-              title="Search"
-              className={[
-                'relative z-10 w-12 h-11 rounded-full flex items-center justify-center transition-colors cursor-pointer',
-                isSearchOpen
-                  ? 'bg-[var(--ink-primary)] text-[var(--bg-canvas)]'
-                  : 'text-[var(--ink-secondary)]',
-              ].join(' ')}
-            >
-              {isSearchOpen ? (
-                <X className="w-5 h-5" strokeWidth={2} />
-              ) : (
-                <>
-                  <Search className="w-5 h-5" strokeWidth={1.85} />
-                  <span
-                    aria-hidden="true"
-                    className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] absolute top-2.5 right-2.5"
-                  />
-                </>
-              )}
-            </button>
           </div>
 
-          {/* Separate Dark Mode Toggle Button */}
+          {/* Single floating Search button, separate from the main pill */}
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-            title={isDark ? 'Light mode' : 'Dark mode'}
-            className="pointer-events-auto glass-nav rounded-full w-14 h-14 flex items-center justify-center text-[var(--ink-primary)] cursor-pointer transition-transform active:scale-95"
+            onClick={() => {
+              setIsMenuOpen(false);
+              setIsSearchOpen((prev) => !prev);
+            }}
+            aria-expanded={isSearchOpen}
+            aria-label={isSearchOpen ? 'Close search' : 'Search services and builds'}
+            title="Search"
+            className={[
+              'pointer-events-auto relative glass-nav rounded-full w-14 h-14 flex items-center justify-center cursor-pointer transition-transform active:scale-95',
+              'text-[var(--ink-primary)]',
+            ].join(' ')}
           >
-            {isDark ? (
-              <Sun className="w-5 h-5 text-[#FF5A1F]" strokeWidth={1.9} />
+            {isSearchOpen ? (
+              <X className="w-5 h-5" strokeWidth={2} />
             ) : (
-              <Moon className="w-5 h-5" strokeWidth={1.9} />
+              <>
+                <Search className="w-5 h-5" strokeWidth={1.85} />
+                <span
+                  aria-hidden="true"
+                  className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F] absolute top-3.5 right-3.5"
+                />
+              </>
             )}
           </button>
         </div>

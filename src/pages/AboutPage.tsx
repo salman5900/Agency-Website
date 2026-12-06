@@ -1,7 +1,8 @@
-import { ArrowUpRight, MapPin, Moon, Sun } from 'lucide-react';
+import { ArrowUpRight, Check, MapPin, Moon, Sun } from 'lucide-react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router-dom';
 import { EASE_OUT_EXPO, Reveal, RevealItem, RevealStagger } from '../components/MotionPrimitives';
+import { TeamIcon } from '../components/TeamIcon';
 import { useTheme } from '../context/ThemeContext';
 import { AGENCY_CONFIG, TEAM_MEMBERS } from '../data/agency';
 
@@ -12,7 +13,7 @@ const PRINCIPLES = [
   },
   {
     title: 'Direct access to the builders',
-    body: 'No layers of account managers. When you message BetterConnect, you talk directly with the five people designing and shipping your software.',
+    body: 'No layers of account managers. When you message BetterConnect, you talk directly with the five co-founders running your project.',
   },
   {
     title: 'Plain English, dependable delivery',
@@ -35,7 +36,7 @@ export function AboutPage() {
             className="lg:col-span-7"
           >
             <h1 className="font-display text-[2.25rem] lg:text-[3.25rem] leading-[1.06] font-semibold text-[var(--ink-primary)]">
-              Five builders in Kerala bringing everyday businesses online with craft.
+              Five co-founders in Kerala bringing everyday businesses online with craft.
             </h1>
           </motion.div>
 
@@ -90,49 +91,76 @@ export function AboutPage() {
         </RevealStagger>
       </section>
 
-      {/* Team of Five */}
+      {/* How our structure works */}
       <section className="max-w-6xl mx-auto px-5 lg:px-8 pt-10 lg:pt-14">
-        <Reveal className="flex items-end justify-between mb-8 lg:mb-10">
-          <div>
-            <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)]">
-              The Team of Five
-            </h2>
-            <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
-              Placeholder profiles structured around our five core disciplines—ready for your
-              team’s names, roles, and portraits.
-            </p>
-          </div>
+        <Reveal className="mb-8 lg:mb-10">
+          <h2 className="font-display text-[2rem] lg:text-[2.5rem] leading-[1.1] font-semibold text-[var(--ink-primary)] text-balance max-w-2xl">
+            This is how our structure works.
+          </h2>
+          <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
+            Everybody has their role. One CEO leads the technology and signs off every
+            deliverable, and four Co-Founders each own sales, marketing, or finance.
+          </p>
         </Reveal>
 
-        <RevealStagger className="grid grid-cols-1 lg:grid-cols-6 gap-5">
-          {TEAM_MEMBERS.map((member, index) => (
-            <RevealItem
-              key={member.id}
-              className={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}
-            >
-              <article className="glass-window rounded-[24px] p-6 lg:p-7 flex flex-col justify-between h-full">
-                <div>
-                  <div className="flex items-center justify-between gap-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[var(--ink-primary)] text-[var(--bg-canvas)] font-display font-semibold text-base flex items-center justify-center relative">
-                      <span>{member.initials}</span>
-                      {index === 0 && (
-                        <span
-                          aria-hidden="true"
-                          className="w-2.5 h-2.5 rounded-full bg-[#FF5A1F] border-2 border-[var(--ink-primary)] -top-1 -right-1 absolute"
-                        />
-                      )}
-                    </div>
-                    <span className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)]">
-                      {member.role}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-6 font-display text-2xl font-semibold text-[var(--ink-primary)]">
-                    {member.name}
-                  </h3>
-                  <div className="mt-1 text-xs font-medium text-[#FF5A1F]">{member.focus}</div>
-                  <p className="mt-3 text-sm leading-relaxed text-[var(--ink-secondary)]">{member.bio}</p>
+        {TEAM_MEMBERS.filter((member) => member.isLead).map((lead) => (
+          <Reveal key={lead.id}>
+            <article className="glass-window rounded-[24px] lg:rounded-[28px] p-6 lg:p-9 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+              <div className="lg:col-span-5">
+                <div className="flex items-center gap-4">
+                  <span className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-[var(--ink-primary)] text-[#FF5A1F] flex items-center justify-center shrink-0">
+                    <TeamIcon iconKey={lead.iconKey} className="w-7 h-7 lg:w-8 lg:h-8" />
+                  </span>
+                  <span className="rounded-full bg-[#FF5A1F]/12 px-3 py-1 text-xs font-semibold text-[#FF5A1F]">
+                    Final approval authority
+                  </span>
                 </div>
+                <h3 className="mt-5 font-display text-[1.75rem] lg:text-[2.25rem] leading-tight font-semibold text-[var(--ink-primary)]">
+                  {lead.name}
+                </h3>
+                <p className="mt-1.5 text-sm lg:text-base font-medium text-[var(--ink-secondary)] text-balance">
+                  {lead.title}
+                </p>
+              </div>
+              <ul className="lg:col-span-7 space-y-3 lg:pt-1">
+                {lead.responsibilities.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm lg:text-[0.95rem] leading-relaxed text-[var(--ink-primary)]"
+                  >
+                    <Check className="w-4 h-4 text-[#FF5A1F] shrink-0 mt-1" strokeWidth={2} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+        ))}
+
+        <RevealStagger className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {TEAM_MEMBERS.filter((member) => !member.isLead).map((member) => (
+            <RevealItem key={member.id}>
+              <article className="glass-window rounded-[24px] p-6 flex flex-col h-full">
+                <span className="w-12 h-12 rounded-2xl bg-[var(--ink-primary)] text-[#FF5A1F] flex items-center justify-center">
+                  <TeamIcon iconKey={member.iconKey} className="w-6 h-6" />
+                </span>
+                <h3 className="mt-5 font-display text-xl font-semibold leading-tight text-[var(--ink-primary)]">
+                  {member.name}
+                </h3>
+                <p className="mt-1 text-xs font-semibold text-[#FF5A1F] text-balance">
+                  {member.title}
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {member.responsibilities.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[0.82rem] leading-relaxed text-[var(--ink-secondary)]"
+                    >
+                      <Check className="w-3.5 h-3.5 text-[#FF5A1F] shrink-0 mt-0.5" strokeWidth={2} />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             </RevealItem>
           ))}

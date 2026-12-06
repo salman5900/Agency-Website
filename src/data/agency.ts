@@ -35,13 +35,19 @@ export interface ProcessStep {
   outcome: string;
 }
 
+export type TeamIconKey = 'crown' | 'handshake' | 'shield-check' | 'megaphone' | 'wallet';
+
 export interface TeamMember {
   id: string;
-  initials: string;
   name: string;
-  role: string;
-  focus: string;
-  bio: string;
+  /** Full title shown on the About page, e.g. "Co-Founder & Head of Sales". */
+  title: string;
+  /** Short role used in compact spots (avatar stack tooltips, aria labels). */
+  shortRole: string;
+  iconKey: TeamIconKey;
+  /** True for the CEO tile that holds final approval authority. */
+  isLead?: boolean;
+  responsibilities: string[];
 }
 
 export interface DirectChannel {
@@ -273,43 +279,66 @@ export const FEATURED_BUILDS: FeaturedBuild[] = [
 
 export const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'member-1',
-    initials: 'M1',
-    name: 'Team Member 01',
-    role: 'Product & UI Design',
-    focus: 'Interfaces, User Flows & Brand Systems',
-    bio: 'Turns rough business workflows into clear, approachable screens anyone on your team or customer base can use immediately.',
+    id: 'salman-ahamed',
+    name: 'Salman Ahamed',
+    title: 'Co-Founder, CEO & Chief Technology Lead',
+    shortRole: 'CEO & Technology Lead',
+    iconKey: 'crown',
+    isLead: true,
+    responsibilities: [
+      'Leads the overall technical development of every project',
+      'Hands-on development and technical implementation',
+      'Oversees all departments and project activity',
+      'Final approval on project execution, technical decisions and deliverables',
+      'Supervises overall progress and quality of work',
+    ],
   },
   {
-    id: 'member-2',
-    initials: 'M2',
-    name: 'Team Member 02',
-    role: 'Frontend Engineering',
-    focus: 'React, TypeScript & Interactive Web',
-    bio: 'Builds responsive, fast-loading web interfaces with crisp motion and dependable browser compatibility across desktop and mobile.',
+    id: 'lashan',
+    name: 'Lashan',
+    title: 'Co-Founder & Head of Sales',
+    shortRole: 'Head of Sales',
+    iconKey: 'handshake',
+    responsibilities: [
+      'Identifies and approaches potential Clients',
+      'Handles Client acquisition and sales opportunities',
+      'Keeps Client communication clear through the sales process',
+    ],
   },
   {
-    id: 'member-3',
-    initials: 'M3',
-    name: 'Team Member 03',
-    role: 'Backend & Cloud Systems',
-    focus: 'APIs, Databases & Integrations',
-    bio: 'Architects reliable data models, secure authentication, payment gateways, and automated WhatsApp/email workflows.',
+    id: 'abi-hijan',
+    name: 'Abi Hijan',
+    title: 'Co-Founder & Head of Sales',
+    shortRole: 'Head of Sales',
+    iconKey: 'shield-check',
+    responsibilities: [
+      'Identifies and approaches potential Clients',
+      'Maintains Client relationships through the sales process',
+      'Explores new business opportunities for agency growth',
+    ],
   },
   {
-    id: 'member-4',
-    initials: 'M4',
-    name: 'Team Member 04',
-    role: 'Mobile Engineering',
-    focus: 'iOS, Android & Offline-First UX',
-    bio: 'Crafts smooth cross-platform mobile apps tuned for real-world network conditions and everyday reliability.',
+    id: 'muhammed-fadhi-pk',
+    name: 'Muhammed Fadhi PK',
+    title: 'Co-Founder & Chief Marketing Officer',
+    shortRole: 'Chief Marketing Officer',
+    iconKey: 'megaphone',
+    responsibilities: [
+      'Develops and manages BetterConnect’s marketing strategy',
+      'Owns brand positioning and promotional activity',
+      'Runs social media and campaigns to grow brand visibility',
+    ],
   },
   {
-    id: 'member-5',
-    initials: 'M5',
-    name: 'Team Member 05',
-    role: 'Delivery & Quality Lead',
-    focus: 'Client Discovery, QA & Launch',
-    bio: 'Keeps communication transparent, tests every edge case before launch, and ensures non-technical Clients feel supported.',
+    id: 'mohammed-sinan-c-c',
+    name: 'Mohammed Sinan C C',
+    title: 'Co-Founder, Head of Finance & Technical Operations',
+    shortRole: 'Finance & Technical Operations',
+    iconKey: 'wallet',
+    responsibilities: [
+      'Manages financial records, spreadsheets and expense tracking',
+      'Maintains project documentation and administrative operations',
+      'Supports the technical team with editing, documentation and operations',
+    ],
   },
 ];

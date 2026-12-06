@@ -25,9 +25,17 @@ An external messaging or email link—such as WhatsApp or direct email (and Inst
 _Avoid_: Support channel, hotline
 
 **Service Pillar**:
-One of the agency's four core capability areas offered on a custom-quote basis rather than fixed pricing tiers.
+One of the agency's four core capability areas, priced through an **Estimate** and finalised by a custom quote.
 _Avoid_: Package, pricing tier, SKU
 
-**Team Member**:
-One of the five core BetterConnect builders represented on the About page with their discipline and role.
-_Avoid_: Employee, contractor, staff
+**Estimate**:
+An indicative one-time price a prospective **Client** builds on the Pricing page by choosing a kind of project and any **Add-ons**; the final quote is always confirmed with the Client after a discovery call.
+_Avoid_: Package, pricing tier, invoice
+
+**Add-on**:
+An optional extra, such as hosting, a domain, ongoing maintenance, or featuring the Client's project in the agency's own marketing, that changes an **Estimate**.
+_Avoid_: Upgrade, bundle
+
+**Co-Founder**:
+One of the five owners of BetterConnect, each leading a defined area; the CEO also holds final approval over project execution and deliverables.
+_Avoid_: Team Member, employee, contractor, staff

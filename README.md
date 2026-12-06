@@ -6,7 +6,7 @@
 
 It is a **100% frontend website** (no custom server or database required) built with React and TypeScript, designed from the ground up with two carefully tailored experiences:
 - **Desktop (`1024px` and wider)**: A spacious, editorial layout with a floating frosted-glass navigation bar, a panoramic curved product showcase carousel, interactive service tabs, and **Dark Mode** toggles in the Footer and About page.
-- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, a **4-icon Liquid Glass bottom dock** (`Home`, `Services`, `Work`, `Search`) paired with a separate circular **Dark Mode toggle**, native refresh-rate scrolling (`backdrop-filter` disabled on scrolling cards), pinch-zoom lock, and an upward-animating keyword Search bar.
+- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, a **4-icon Liquid Glass bottom dock** (`Home`, `Services`, `Work`, `Pricing`) paired with a separate floating circular **Search** button, a top bar with an icon-only Start link and a **three-dots menu** (`About` and Light/Dark mode), native refresh-rate scrolling (`backdrop-filter` disabled on scrolling cards), pinch-zoom lock, and an upward-animating keyword Search bar.
 
 > **Live Website:** [https://thebetterconnect.com/](https://thebetterconnect.com/)
 
@@ -17,7 +17,7 @@ It is a **100% frontend website** (no custom server or database required) built 
 Every page has been designed and tested separately for both **Desktop (`1440×900`)** and **Mobile (`390×844`)** so neither compromises the other.
 
 ### 1. Home (`/`) — Curved Hero Carousel & Interactive Pillars
-Visitors immediately see what BetterConnect builds through a continuously spinning **concave-curved showcase strip** (hover to pause, click any card to inspect that build). Below the hero sits the Team of 5 badge, why BetterConnect exists, an interactive Service Pillars selector (desktop tabs / mobile inline accordion), Featured Builds, and a direct call-to-action.
+Visitors immediately see what BetterConnect builds through a continuously moving **concave-curved showcase strip** (hover to pause on desktop; slide freely with your finger on mobile before slow auto-gliding resumes, or tap any card to inspect that build). Below the hero sits the Team of 5 badge, why BetterConnect exists, an interactive Service Pillars selector (desktop tabs / mobile inline accordion), Featured Builds, and a direct call-to-action.
 
 | Desktop (`1440×900`) | Mobile (`390×844`) |
 | :---: | :---: |
@@ -31,6 +31,11 @@ On mobile, tapping the detached circular **Search** button next to the bottom do
 <p align="center">
   <img src="./docs/screenshots/mobile-search.png" alt="Mobile Animated Keyword Search" width="280" />
 </p>
+
+---
+
+### 2b. Pricing (`/pricing`) — Interactive Estimate
+Visitors pick a kind of project (Business Website, Multi-Page Application, Backend Application, or AI-Integrated Application), switch on extras such as domain, VPS hosting, maintenance, or being featured on BetterConnect's marketing pages, and watch a live rupee estimate update. **Request this quote** carries the chosen configuration into the contact form. Prices are defined in [`src/data/pricing.ts`](src/data/pricing.ts).
 
 ---
 
@@ -62,7 +67,7 @@ Clicking any project opens a dedicated breakdown covering the **Client Challenge
 ---
 
 ### 6. About (`/about`) — Kerala Roots & The Team of Five
-Shares BetterConnect’s story—bringing international-grade design and engineering to everyday businesses—alongside three studio principles and five editable **Team Member** cards covering design, frontend, backend, mobile, and delivery/QA.
+Shares BetterConnect’s story alongside three studio principles and the founding structure: the CEO and Chief Technology Lead, plus four **Co-Founders** leading sales, marketing, and finance. Names, titles, and responsibilities live in `TEAM_MEMBERS` inside `src/data/agency.ts`.
 
 | Desktop (`1440×900`) | Mobile (`390×844`) |
 | :---: | :---: |
@@ -98,7 +103,8 @@ Almost everything a team member or business owner needs to update lives in **one
    - Can later be pointed to Web3Forms or Formspree via `AGENCY_CONFIG.inquiryEndpoint` in `src/data/agency.ts` (or `VITE_FORM_ENDPOINT`).
 2. **Update WhatsApp, Instagram & Email Links**:
    - Edit `AGENCY_CONFIG.contactEmail`, `AGENCY_CONFIG.whatsappHref`, `AGENCY_CONFIG.instagramHref`, and `DIRECT_CHANNELS` inside `src/data/agency.ts`.
-3. **Swap in Real Projects & Team Bios**:
+3. **Update Pricing**: edit `PRICING_SERVICES` and `MARKETING_ADDON` in `src/data/pricing.ts`.
+4. **Swap in Real Projects & Team Bios**:
    - Replace the 3 placeholder entries in `FEATURED_BUILDS` (drop your new project screenshots into `public/images/` and reference them with `assetUrl('images/your-file.jpg')`) and edit `TEAM_MEMBERS` in `src/data/agency.ts`.
    - Mobile keyword search (`src/data/searchIndex.ts`) reads directly from `src/data/agency.ts`, so updates automatically appear in mobile search too.
 
@@ -204,8 +210,9 @@ npm run deploy
 
 ## Documentation & Decisions
 
-- **[GLOSSARY.md](GLOSSARY.md)** — Canonical domain terms (`BetterConnect`, `Client`, `Featured Build`, `Inquiry`, `Direct Channel`, `Service Pillar`, `Team Member`).
+- **[GLOSSARY.md](GLOSSARY.md)** — Canonical domain terms (`BetterConnect`, `Client`, `Featured Build`, `Inquiry`, `Direct Channel`, `Service Pillar`, `Estimate`, `Add-on`, `Co-Founder`).
 - **[ADR 0001 — Static React Website Architecture](docs/adr/0001-static-react-website-architecture.md)**
 - **[ADR 0002 — Compositor-Only Scroll Motion](docs/adr/0002-compositor-only-scroll-motion.md)**
 - **[ADR 0003 — Isolated Mobile Navigation and Layout](docs/adr/0003-isolated-mobile-navigation-and-layout.md)**
 - **[ADR 0004 — GitHub Pages SPA Deployment](docs/adr/0004-github-pages-spa-deployment.md)**
+- **[ADR 0005 — Interactive Pricing Estimate](docs/adr/0005-interactive-pricing-estimate.md)**
