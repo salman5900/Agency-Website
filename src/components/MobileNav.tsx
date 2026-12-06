@@ -89,14 +89,14 @@ export function MobileNav() {
         <div className="flex items-center justify-between gap-3 max-w-md mx-auto">
           <Link
             to="/"
-            className="pointer-events-auto glass-nav rounded-full pl-3.5 pr-4 py-2 inline-flex items-center gap-2 text-[var(--ink-primary)] font-display font-semibold text-sm tracking-tight shrink-0"
+            className="pointer-events-auto glass-nav rounded-full h-11 pl-4 pr-5 inline-flex items-center gap-2.5 text-[var(--ink-primary)] font-display font-semibold text-sm tracking-tight shrink-0"
           >
             <BrandMark className="h-[18px] w-auto" />
             <span>{AGENCY_CONFIG.name}</span>
           </Link>
 
           <div className="relative pointer-events-auto shrink-0">
-            <div className="glass-nav rounded-full p-1 inline-flex items-center gap-1">
+            <div className="glass-nav rounded-full h-11 p-1 inline-flex items-center gap-1">
               <Link
                 to="/contact"
                 aria-label="Start a project"

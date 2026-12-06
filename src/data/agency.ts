@@ -295,7 +295,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     id: 'lashan',
-    name: 'Lashan',
+    name: 'Lashan Muhammed Iqbal',
     title: 'Co-Founder & Head of Sales',
     shortRole: 'Head of Sales',
     iconKey: 'handshake',
