@@ -13,8 +13,8 @@ A small business, non-technical firm, small agency, or small startup seeking to 
 _Avoid_: Enterprise, multinational, customer
 
 **Featured Build**:
-A portfolio item showcasing an application or software solution built by the agency, initially templated as a placeholder and later populated with shipped work and links.
-_Avoid_: Case study, demo product
+A portfolio item showcasing a real application or software solution designed and shipped by the agency, linked directly to the live product.
+_Avoid_: Case study, demo product, template build
 
 **Inquiry**:
 A structured project request submitted by a prospective Client through the website's contact form for delivery to the agency's email.

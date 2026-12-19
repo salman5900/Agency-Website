@@ -30,49 +30,51 @@ export function WorkPage() {
               Featured Builds
             </h1>
             <p className="mt-3.5 lg:mt-4 text-[0.95rem] lg:text-base leading-relaxed text-[var(--ink-secondary)] max-w-2xl">
-              Three template Featured Builds structured around the exact problems small
-              businesses bring to us. Ready to swap with your live shipped projects and links.
+              Real products designed, engineered, and shipped by BetterConnect—starting with our
+              completed web platform for S V Global Trading L.L.C.
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="lg:col-span-5 flex lg:justify-end overflow-x-auto pb-1 lg:pb-0"
-          >
-            <div
-              className="glass-nav rounded-full p-1.5 inline-flex items-center gap-1 shrink-0"
-              role="group"
-              aria-label="Filter Featured Builds by category"
+          {FEATURED_BUILDS.length > 1 && (
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT_EXPO }}
+              className="lg:col-span-5 flex lg:justify-end overflow-x-auto pb-1 lg:pb-0"
             >
-              {FILTERS.map((filter) => {
-                const isActive = selectedCategory === filter;
-                return (
-                  <button
-                    key={filter}
-                    type="button"
-                    onClick={() => setSelectedCategory(filter)}
-                    className={[
-                      'relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
-                      isActive
-                        ? 'text-[var(--bg-canvas)]'
-                        : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]',
-                    ].join(' ')}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="work-filter-pill"
-                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                        className="absolute inset-0 -z-10 rounded-full bg-[var(--ink-primary)]"
-                      />
-                    )}
-                    {filter}
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
+              <div
+                className="glass-nav rounded-full p-1.5 inline-flex items-center gap-1 shrink-0"
+                role="group"
+                aria-label="Filter Featured Builds by category"
+              >
+                {FILTERS.map((filter) => {
+                  const isActive = selectedCategory === filter;
+                  return (
+                    <button
+                      key={filter}
+                      type="button"
+                      onClick={() => setSelectedCategory(filter)}
+                      className={[
+                        'relative z-10 px-3.5 lg:px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer whitespace-nowrap',
+                        isActive
+                          ? 'text-[var(--bg-canvas)]'
+                          : 'text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]',
+                      ].join(' ')}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="work-filter-pill"
+                          transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                          className="absolute inset-0 -z-10 rounded-full bg-[var(--ink-primary)]"
+                        />
+                      )}
+                      {filter}
+                    </button>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
         </div>
       </section>
 

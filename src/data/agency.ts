@@ -201,79 +201,29 @@ const assetUrl = (path: string) =>
 
 export const FEATURED_BUILDS: FeaturedBuild[] = [
   {
-    slug: 'malabar-fresh-commerce',
-    title: 'Malabar Fresh Market',
-    clientType: 'Template · Local Retail & Grocery',
+    slug: 'sv-global-trading',
+    title: 'S V Global Trading L.L.C.',
+    clientType: 'Dubai, UAE · International Wholesale Trading',
     category: 'Web Apps',
-    year: 'Template Build',
+    year: '2026',
     summary:
-      'A calm, mobile-friendly storefront and neighborhood order board built to help local produce and specialty retailers take direct orders without marketplace commissions.',
+      'A full wholesale commodity trading web platform built for Dubai-based S V Global Trading L.L.C., showcasing 17 global agricultural product lines across 6 categories with interactive specification dossiers and container-load trade inquiries.',
     challenge:
-      'Small retail stores often lose 20–30% margin to third-party aggregator apps or juggle dozens of manual WhatsApp messages every morning.',
+      'International wholesale buyers sourcing bulk nuts, dried fruits, pulses, rice, cooking oils, chocolates, and fresh eggs need immediate clarity on origins, grading, and container packaging—without digging through cluttered PDFs or waiting on slow email back-and-forth.',
     solution:
-      'We structured a fast visual catalog with a floating order summary, slot-based local pickup/delivery, and a clean one-screen order queue for store staff.',
+      'We designed and shipped a multi-page React web platform featuring an interactive 17-item commodity catalog with category filters, split-screen specification overlays (origins, grades, bulk packaging, and shelf life), and a pre-filled wholesale trade quote desk connected directly to WhatsApp and email.',
     deliverables: [
-      'Custom Storefront Web App',
-      'Floating Glass Order Summary',
-      'Merchant Daily Dispatch Queue',
-      'WhatsApp Order Confirmation Link',
+      'Custom Multi-Page React Web Platform',
+      'Interactive 17-Commodity Catalog & Filters',
+      'Split-Screen Export Specification Dossiers',
+      'Pre-Filled Wholesale Quote & WhatsApp Trade Desk',
     ],
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'REST API'],
-    metricsLabel: 'Template Showcase · Ready for Live Link',
-    image: assetUrl('images/build-retail.jpg'),
-    imageAlt: 'Malabar Fresh Market storefront web application preview',
-    isTemplate: true,
-    liveUrlPlaceholder: '#template-link-pending',
-  },
-  {
-    slug: 'kairali-care-booking',
-    title: 'Kairali Care Booking',
-    clientType: 'Template · Clinic & Service Appointments',
-    category: 'Mobile Apps',
-    year: 'Template Build',
-    summary:
-      'A two-tap appointment and queue-status mobile experience designed for busy clinics, wellness studios, and local service providers.',
-    challenge:
-      'Patients and clients frequently abandon confusing booking portals or wait blindly in crowded lobbies because phone lines are busy.',
-    solution:
-      'Clean time-slot selection, instant confirmation cards, and automated reminders built with large, accessible tap targets for every age group.',
-    deliverables: [
-      'Patient / Client Mobile App UI',
-      'Real-time Time Slot Picker',
-      'Receptionist Schedule Board',
-      'SMS / WhatsApp Visit Reminders',
-    ],
-    stack: ['React Native', 'TypeScript', 'Node API', 'Push Notifications'],
-    metricsLabel: 'Template Showcase · Ready for Live Link',
-    image: assetUrl('images/build-booking.jpg'),
-    imageAlt: 'Kairali Care Booking mobile appointment screens preview',
-    isTemplate: true,
-    liveUrlPlaceholder: '#template-link-pending',
-  },
-  {
-    slug: 'coastline-ops-ledger',
-    title: 'Coastline Ops Ledger',
-    clientType: 'Template · Inventory & Dispatch Console',
-    category: 'Operations',
-    year: 'Template Build',
-    summary:
-      'A high-clarity operations dashboard replacing scattered spreadsheets with live stock levels, supplier tracking, and daily dispatch visibility.',
-    challenge:
-      'Growing distribution businesses outgrow manual Excel sheets quickly—leading to stockouts, missed invoices, and hours of end-of-day reconciliation.',
-    solution:
-      'A dark-framed glassmorphic command console with instant low-stock indicators, keyboard-first search, and printable daily dispatch summaries.',
-    deliverables: [
-      'Multi-Branch Inventory Dashboard',
-      'Supplier & Invoice Ledger',
-      'Low-Stock Alert Rules',
-      'One-Click CSV / PDF Reports',
-    ],
-    stack: ['React', 'TypeScript', 'PostgreSQL', 'Charting'],
-    metricsLabel: 'Template Showcase · Ready for Live Link',
-    image: assetUrl('images/build-ops.jpg'),
-    imageAlt: 'Coastline Ops Ledger inventory and dispatch dashboard preview',
-    isTemplate: true,
-    liveUrlPlaceholder: '#template-link-pending',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
+    metricsLabel: 'Live at svgbl.com · 17 Commodity Lines',
+    image: assetUrl('images/build-sv-global.jpg'),
+    imageAlt: 'S V Global Trading L.L.C. wholesale commodity trading website hero preview',
+    isTemplate: false,
+    liveUrlPlaceholder: 'https://svgbl.com/',
   },
 ];
 

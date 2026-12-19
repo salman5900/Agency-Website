@@ -48,8 +48,8 @@ Explains what BetterConnect delivers in plain language across four **Service Pil
 
 ---
 
-### 4. Work (`/work`) — Filterable Featured Builds
-Showcases three template **Featured Builds** (*Malabar Fresh Market*, *Kairali Care Booking*, *Coastline Ops Ledger*) with category filter pills (`All`, `Web Apps`, `Mobile Apps`, `Operations`). These templates visualize real small-business solutions and are ready to swap with live client links.
+### 4. Work (`/work`) — Live Featured Builds
+Showcases real shipped **Featured Builds** starting with **S V Global Trading L.L.C.** ([svgbl.com](https://svgbl.com/)), a global wholesale commodity trading web platform. Category filter pills appear automatically once builds span multiple categories.
 
 | Desktop (`1440×900`) | Mobile (`390×844`) |
 | :---: | :---: |

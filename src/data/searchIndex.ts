@@ -53,10 +53,10 @@ const PAGE_ENTRIES: SearchEntry[] = [
   {
     id: 'page-work',
     title: 'Featured Builds',
-    subtitle: 'Portfolio templates across retail, booking & ops',
+    subtitle: 'Completed client work & live shipped builds',
     kind: 'Page',
     to: '/work',
-    keywords: ['work', 'portfolio', 'projects', 'builds', 'examples', 'demos'],
+    keywords: ['work', 'portfolio', 'projects', 'builds', 'sv global', 'svgbl', 'live'],
   },
   {
     id: 'page-about',
@@ -106,10 +106,11 @@ const BUILD_ENTRIES: SearchEntry[] = FEATURED_BUILDS.map((build) => ({
     build.clientType.toLowerCase(),
     ...build.stack.map((s) => s.toLowerCase()),
     ...build.deliverables.map((d) => d.toLowerCase()),
-    'grocery',
-    'clinic',
-    'dashboard',
-    'excel',
+    'wholesale',
+    'trading',
+    'dubai',
+    'commodities',
+    'svgbl',
   ],
 }));
 

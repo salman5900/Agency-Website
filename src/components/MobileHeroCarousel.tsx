@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FEATURED_BUILDS, type FeaturedBuild } from '../data/agency';
+import { type FeaturedBuild } from '../data/agency';
 import { BuildVisual } from './BuildVisual';
 
 interface MobilePanel {
@@ -10,11 +10,68 @@ interface MobilePanel {
   shortLabel: string;
 }
 
+const assetUrl = (path: string) =>
+  `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+
+const MOBILE_SHOWCASE_BUILDS: Record<'retail' | 'booking' | 'ops', FeaturedBuild> = {
+  retail: {
+    slug: 'malabar-fresh-commerce',
+    title: 'Malabar Fresh Market',
+    clientType: 'Local Retail & Grocery',
+    category: 'Web Apps',
+    year: '2026',
+    summary: '',
+    challenge: '',
+    solution: '',
+    deliverables: [],
+    stack: [],
+    metricsLabel: '',
+    image: assetUrl('images/build-retail.jpg'),
+    imageAlt: 'Retail storefront and order board web application preview',
+    isTemplate: false,
+    liveUrlPlaceholder: '/work',
+  },
+  booking: {
+    slug: 'kairali-care-booking',
+    title: 'Kairali Care Booking',
+    clientType: 'Clinic & Service Appointments',
+    category: 'Mobile Apps',
+    year: '2026',
+    summary: '',
+    challenge: '',
+    solution: '',
+    deliverables: [],
+    stack: [],
+    metricsLabel: '',
+    image: assetUrl('images/build-booking.jpg'),
+    imageAlt: 'Mobile appointment and clinic booking screens preview',
+    isTemplate: false,
+    liveUrlPlaceholder: '/work',
+  },
+  ops: {
+    slug: 'coastline-ops-ledger',
+    title: 'Coastline Ops Ledger',
+    clientType: 'Inventory & Dispatch Console',
+    category: 'Operations',
+    year: '2026',
+    summary: '',
+    challenge: '',
+    solution: '',
+    deliverables: [],
+    stack: [],
+    metricsLabel: '',
+    image: '',
+    imageAlt: 'Inventory and operations dispatch console preview',
+    isTemplate: false,
+    liveUrlPlaceholder: '/work',
+  },
+};
+
 const BASE_MOBILE_PANELS: MobilePanel[] = [
-  { key: 'm-retail', build: FEATURED_BUILDS[0], shortLabel: 'Malabar Market' },
-  { key: 'm-booking', build: FEATURED_BUILDS[1], shortLabel: 'Care Booking' },
-  { key: 'm-ops', build: FEATURED_BUILDS[2], shortLabel: 'Coastline Ops' },
-  { key: 'm-retail-2', build: FEATURED_BUILDS[0], shortLabel: 'Retail Storefront' },
+  { key: 'm-retail', build: MOBILE_SHOWCASE_BUILDS.retail, shortLabel: 'Malabar Market' },
+  { key: 'm-booking', build: MOBILE_SHOWCASE_BUILDS.booking, shortLabel: 'Care Booking' },
+  { key: 'm-ops', build: MOBILE_SHOWCASE_BUILDS.ops, shortLabel: 'Coastline Ops' },
+  { key: 'm-retail-2', build: MOBILE_SHOWCASE_BUILDS.retail, shortLabel: 'Retail Storefront' },
 ];
 
 const LOOP_MOBILE_PANELS = [...BASE_MOBILE_PANELS, ...BASE_MOBILE_PANELS];
@@ -270,7 +327,7 @@ export function MobileHeroCarousel() {
         {LOOP_MOBILE_PANELS.map((panel, index) => (
           <Link
             key={`${panel.key}-${index}`}
-            to={`/work/${panel.build.slug}`}
+            to="/work"
             draggable={false}
             onClick={handleCardClick}
             className="relative block shrink-0 w-[296px] h-[232px] mx-2 overflow-hidden bg-[var(--bg-surface-muted)] [&_img]:pointer-events-none"

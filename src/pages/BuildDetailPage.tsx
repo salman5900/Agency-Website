@@ -168,23 +168,43 @@ export function BuildDetailPage() {
           </div>
         </Reveal>
 
-        {/* Next Featured Build */}
+        {/* Next Featured Build or Project CTA */}
         <Reveal delay={0.05} className="mt-8 lg:mt-12">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-window-strong rounded-[22px] lg:rounded-[24px] p-6 lg:p-7">
-            <div>
-              <div className="text-xs font-medium text-[var(--ink-secondary)]">Next Featured Build</div>
-              <div className="font-display text-xl lg:text-2xl font-semibold text-[var(--ink-primary)] mt-1">
-                {nextBuild.title}
+          {FEATURED_BUILDS.length > 1 ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-window-strong rounded-[22px] lg:rounded-[24px] p-6 lg:p-7">
+              <div>
+                <div className="text-xs font-medium text-[var(--ink-secondary)]">Next Featured Build</div>
+                <div className="font-display text-xl lg:text-2xl font-semibold text-[var(--ink-primary)] mt-1">
+                  {nextBuild.title}
+                </div>
               </div>
+              <Link
+                to={`/work/${nextBuild.slug}`}
+                className="glass-pill-dark rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 self-start sm:self-auto"
+              >
+                <span>View {nextBuild.title}</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
-            <Link
-              to={`/work/${nextBuild.slug}`}
-              className="glass-pill-dark rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 self-start sm:self-auto"
-            >
-              <span>View {nextBuild.title}</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-          </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-window-strong rounded-[22px] lg:rounded-[24px] p-6 lg:p-7">
+              <div>
+                <div className="text-xs font-medium text-[var(--ink-secondary)]">
+                  Want a platform built with this level of craft?
+                </div>
+                <div className="font-display text-xl lg:text-2xl font-semibold text-[var(--ink-primary)] mt-1">
+                  Start your project with BetterConnect
+                </div>
+              </div>
+              <Link
+                to="/contact"
+                className="glass-pill-orange rounded-full px-5 py-2.5 text-sm font-medium inline-flex items-center gap-2 self-start sm:self-auto shrink-0"
+              >
+                <span>Start a Project</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </Link>
+            </div>
+          )}
         </Reveal>
       </section>
     </div>

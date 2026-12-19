@@ -506,8 +506,8 @@ export function HomePage() {
               Featured Builds
             </h2>
             <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
-              Template showcase builds illustrating how we structure retail storefronts,
-              service booking apps, and internal dashboards—ready for your live links.
+              Real client work designed, built, and shipped by BetterConnect—explore our
+              completed web platform for S V Global Trading L.L.C.
             </p>
           </div>
           <Link
@@ -571,46 +571,48 @@ export function HomePage() {
         </Reveal>
 
         {/* Secondary Builds */}
-        <RevealStagger className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-          {secondaryBuilds.map((build) => (
-            <RevealItem key={build.slug}>
-              <Link
-                to={`/work/${build.slug}`}
-                className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
-              >
-                <div className="h-[220px] lg:h-[260px] bg-[var(--bg-surface-muted)] overflow-hidden">
-                  <BuildVisual
-                    build={build}
-                    className="transition-transform duration-700 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between">
-                  <div>
-                    <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
-                      <span>{build.clientType}</span>
-                      <span className="text-[var(--ink-primary)]">{build.category}</span>
+        {secondaryBuilds.length > 0 && (
+          <RevealStagger className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            {secondaryBuilds.map((build) => (
+              <RevealItem key={build.slug}>
+                <Link
+                  to={`/work/${build.slug}`}
+                  className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
+                >
+                  <div className="h-[220px] lg:h-[260px] bg-[var(--bg-surface-muted)] overflow-hidden">
+                    <BuildVisual
+                      build={build}
+                      className="transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
+                        <span>{build.clientType}</span>
+                        <span className="text-[var(--ink-primary)]">{build.category}</span>
+                      </div>
+                      <h3 className="mt-3 font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                        {build.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                        {build.summary}
+                      </p>
                     </div>
-                    <h3 className="mt-3 font-display text-2xl font-semibold text-[var(--ink-primary)]">
-                      {build.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
-                      {build.summary}
-                    </p>
-                  </div>
 
-                  <div className="mt-6 flex items-center justify-between">
-                    <span className="text-xs font-medium text-[var(--ink-muted)]">
-                      {build.metricsLabel}
-                    </span>
-                    <span className="glass-pill rounded-full w-9 h-9 flex items-center justify-center group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors">
-                      <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
-                    </span>
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="text-xs font-medium text-[var(--ink-muted)]">
+                        {build.metricsLabel}
+                      </span>
+                      <span className="glass-pill rounded-full w-9 h-9 flex items-center justify-center group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors">
+                        <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            </RevealItem>
-          ))}
-        </RevealStagger>
+                </Link>
+              </RevealItem>
+            ))}
+          </RevealStagger>
+        )}
       </section>
 
       {/* Closing Conversion Window */}
