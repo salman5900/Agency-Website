@@ -8,7 +8,6 @@ import {
   Send,
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { useSearchParams } from 'react-router-dom';
 import { ChannelIcon } from '../components/ChannelIcon';
 import { EASE_OUT_EXPO, RevealItem, RevealStagger } from '../components/MotionPrimitives';
 import { AGENCY_CONFIG, DIRECT_CHANNELS } from '../data/agency';
@@ -31,12 +30,11 @@ interface InquiryFormState {
 type SubmitStatus = 'idle' | 'submitting' | 'sent-live' | 'sent-preview' | 'error';
 
 export function ContactPage() {
-  const [searchParams] = useSearchParams();
   const [form, setForm] = useState<InquiryFormState>({
     name: '',
     email: '',
     projectType: PROJECT_TYPES[0],
-    message: searchParams.get('plan')?.slice(0, 600) ?? '',
+    message: '',
   });
   const [status, setStatus] = useState<SubmitStatus>('idle');
   const [errorMessage, setErrorMessage] = useState('');

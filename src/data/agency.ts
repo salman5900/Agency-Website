@@ -225,6 +225,31 @@ export const FEATURED_BUILDS: FeaturedBuild[] = [
     isTemplate: false,
     liveUrlPlaceholder: 'https://svgbl.com/',
   },
+  {
+    slug: 'kn-fruits',
+    title: 'KN Fruits',
+    clientType: 'Dubai, UAE · B2B Wholesale Fresh Produce',
+    category: 'Web Apps',
+    year: '2026',
+    summary:
+      'A B2B wholesale fresh produce platform for Al Aweer-based KN Fruits (Kanhaiya Nishad Vegetables & Fruits Trading L.L.C), showcasing 86 graded fruit, vegetable, and egg lines with pack-unit quotes and one-tap live WhatsApp rate requests.',
+    challenge:
+      'Hotels, restaurants, and retail buyers need daily wholesale rates across dozens of produce varieties and pack sizes without logging into complex portals or waiting on manual price lists.',
+    solution:
+      'We built a fast, login-free React catalog with category and pack-unit filters, per-item wholesale specification modals (origin, grade, cold-storage temperature, and unit selector), and a consolidated multi-item Quote List that sends structured inquiries straight to WhatsApp.',
+    deliverables: [
+      '86-Line Searchable Produce Catalog',
+      'Pack-Unit & Grade Specification Modals',
+      'Multi-Item Consolidated Quote Drawer',
+      'One-Tap WhatsApp Wholesale Rate Builder',
+    ],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
+    metricsLabel: 'Live at knfruits.com · 86 Produce Lines',
+    image: assetUrl('images/build-kn-fruits.jpg'),
+    imageAlt: 'KN Fruits B2B wholesale fresh produce website hero preview',
+    isTemplate: false,
+    liveUrlPlaceholder: 'https://knfruits.com/',
+  },
 ];
 
 export const TEAM_MEMBERS: TeamMember[] = [

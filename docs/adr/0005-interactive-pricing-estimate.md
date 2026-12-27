@@ -1,6 +1,6 @@
 # Interactive Pricing Estimate
 
-Status: accepted
+Status: deprecated (Pricing page removed; agency returned to custom-quote scoping)
 
 BetterConnect publishes transparent starting prices through an interactive Pricing page where a visitor picks a kind of project, switches on **Add-ons**, and sees a live **Estimate** in rupees, instead of hiding every price behind "request a custom quote". Prices live in `src/data/pricing.ts` so they can be changed without touching the page. The final quote is still confirmed with the **Client** after a discovery call, and the page hands the chosen configuration to the contact form.
 

@@ -6,7 +6,7 @@
 
 It is a **100% frontend website** (no custom server or database required) built with React and TypeScript, designed from the ground up with two carefully tailored experiences:
 - **Desktop (`1024px` and wider)**: A spacious, editorial layout with a floating frosted-glass navigation bar, a panoramic curved product showcase carousel, interactive service tabs, and **Dark Mode** toggles in the Footer and About page.
-- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, a **4-icon Liquid Glass bottom dock** (`Home`, `Services`, `Work`, `Pricing`) paired with a separate floating circular **Search** button, a top bar with an icon-only Start link and a **three-dots menu** (`About` and Light/Dark mode), native refresh-rate scrolling (`backdrop-filter` disabled on scrolling cards), pinch-zoom lock, and an upward-animating keyword Search bar.
+- **Mobile (phones & smaller screens)**: A thumb-friendly layout with split floating top pills, a **4-icon Liquid Glass bottom dock** (`Home`, `Services`, `Work`) paired with a separate floating circular **Search** button, a top bar with an icon-only Start link and a **three-dots menu** (`About` and Light/Dark mode), native refresh-rate scrolling (`backdrop-filter` disabled on scrolling cards), pinch-zoom lock, and an upward-animating keyword Search bar.
 
 > **Live Website:** [https://thebetterconnect.com/](https://thebetterconnect.com/)
 
@@ -34,11 +34,6 @@ On mobile, tapping the detached circular **Search** button next to the bottom do
 
 ---
 
-### 2b. Pricing (`/pricing`) — Interactive Estimate
-Visitors pick a kind of project (Business Website, Multi-Page Application, Backend Application, or AI-Integrated Application), switch on extras such as domain, VPS hosting, maintenance, or being featured on BetterConnect's marketing pages, and watch a live rupee estimate update. **Request this quote** carries the chosen configuration into the contact form. Prices are defined in [`src/data/pricing.ts`](src/data/pricing.ts).
-
----
-
 ### 3. Services (`/services`) — Four Pillars & 3-Step Process
 Explains what BetterConnect delivers in plain language across four **Service Pillars** (*Web Applications & Websites*, *Mobile Applications*, *Business Automation & Internal Tools*, and *UI/UX & Digital Launch*), followed by a transparent three-step workflow (**1. Discover → 2. Build → 3. Launch**) with custom quotes instead of rigid packages.
 
@@ -49,7 +44,7 @@ Explains what BetterConnect delivers in plain language across four **Service Pil
 ---
 
 ### 4. Work (`/work`) — Live Featured Builds
-Showcases real shipped **Featured Builds** starting with **S V Global Trading L.L.C.** ([svgbl.com](https://svgbl.com/)), a global wholesale commodity trading web platform. Category filter pills appear automatically once builds span multiple categories.
+Showcases real shipped **Featured Builds** including **S V Global Trading L.L.C.** ([svgbl.com](https://svgbl.com/)) and **KN Fruits** ([knfruits.com](https://knfruits.com/)). Category filter pills appear automatically once builds span multiple categories.
 
 | Desktop (`1440×900`) | Mobile (`390×844`) |
 | :---: | :---: |
@@ -103,8 +98,7 @@ Almost everything a team member or business owner needs to update lives in **one
    - Can later be pointed to Web3Forms or Formspree via `AGENCY_CONFIG.inquiryEndpoint` in `src/data/agency.ts` (or `VITE_FORM_ENDPOINT`).
 2. **Update WhatsApp, Instagram & Email Links**:
    - Edit `AGENCY_CONFIG.contactEmail`, `AGENCY_CONFIG.whatsappHref`, `AGENCY_CONFIG.instagramHref`, and `DIRECT_CHANNELS` inside `src/data/agency.ts`.
-3. **Update Pricing**: edit `PRICING_SERVICES` and `MARKETING_ADDON` in `src/data/pricing.ts`.
-4. **Swap in Real Projects & Team Bios**:
+3. **Swap in Real Projects & Team Bios**:
    - Replace the 3 placeholder entries in `FEATURED_BUILDS` (drop your new project screenshots into `public/images/` and reference them with `assetUrl('images/your-file.jpg')`) and edit `TEAM_MEMBERS` in `src/data/agency.ts`.
    - Mobile keyword search (`src/data/searchIndex.ts`) reads directly from `src/data/agency.ts`, so updates automatically appear in mobile search too.
 
@@ -210,7 +204,7 @@ npm run deploy
 
 ## Documentation & Decisions
 
-- **[GLOSSARY.md](GLOSSARY.md)** — Canonical domain terms (`BetterConnect`, `Client`, `Featured Build`, `Inquiry`, `Direct Channel`, `Service Pillar`, `Estimate`, `Add-on`, `Co-Founder`).
+- **[GLOSSARY.md](GLOSSARY.md)** — Canonical domain terms (`BetterConnect`, `Client`, `Featured Build`, `Inquiry`, `Direct Channel`, `Service Pillar`, `Co-Founder`).
 - **[ADR 0001 — Static React Website Architecture](docs/adr/0001-static-react-website-architecture.md)**
 - **[ADR 0002 — Compositor-Only Scroll Motion](docs/adr/0002-compositor-only-scroll-motion.md)**
 - **[ADR 0003 — Isolated Mobile Navigation and Layout](docs/adr/0003-isolated-mobile-navigation-and-layout.md)**

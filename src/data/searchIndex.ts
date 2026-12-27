@@ -37,18 +37,10 @@ const PAGE_ENTRIES: SearchEntry[] = [
   {
     id: 'page-services',
     title: 'Services & Process',
-    subtitle: '4 Service Pillars and our Discover → Build → Launch process',
+    subtitle: '4 Service Pillars, Discover → Build → Launch & custom quotes',
     kind: 'Page',
     to: '/services',
-    keywords: ['services', 'process', 'discover', 'launch', 'capabilities'],
-  },
-  {
-    id: 'page-pricing',
-    title: 'Pricing',
-    subtitle: 'Pick a service, add extras, see your estimate instantly',
-    kind: 'Page',
-    to: '/pricing',
-    keywords: ['pricing', 'price', 'cost', 'estimate', 'quote', 'rupees', 'hosting', 'domain', 'vps', 'maintenance', 'ai', 'marketing'],
+    keywords: ['services', 'pricing', 'quote', 'cost', 'process', 'discover', 'launch', 'capabilities'],
   },
   {
     id: 'page-work',
@@ -56,7 +48,7 @@ const PAGE_ENTRIES: SearchEntry[] = [
     subtitle: 'Completed client work & live shipped builds',
     kind: 'Page',
     to: '/work',
-    keywords: ['work', 'portfolio', 'projects', 'builds', 'sv global', 'svgbl', 'live'],
+    keywords: ['work', 'portfolio', 'projects', 'builds', 'sv global', 'svgbl', 'kn fruits', 'knfruits', 'live'],
   },
   {
     id: 'page-about',
@@ -111,6 +103,9 @@ const BUILD_ENTRIES: SearchEntry[] = FEATURED_BUILDS.map((build) => ({
     'dubai',
     'commodities',
     'svgbl',
+    'knfruits',
+    'produce',
+    'fruits',
   ],
 }));
 

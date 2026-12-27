@@ -507,7 +507,7 @@ export function HomePage() {
             </h2>
             <p className="mt-3 text-[0.95rem] lg:text-base text-[var(--ink-secondary)] max-w-xl">
               Real client work designed, built, and shipped by BetterConnect—explore our
-              completed web platform for S V Global Trading L.L.C.
+              completed web platforms for S V Global Trading L.L.C. and KN Fruits.
             </p>
           </div>
           <Link
@@ -525,12 +525,12 @@ export function HomePage() {
             to={`/work/${leadBuild.slug}`}
             className="group glass-window rounded-[24px] lg:rounded-[26px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:-translate-y-0.5 transition-transform duration-300"
           >
-            <div className="lg:col-span-7 bg-[var(--bg-surface-muted)] overflow-hidden h-[240px] lg:h-[360px]">
+            <div className="lg:col-span-7 bg-[var(--bg-surface-muted)] overflow-hidden h-[240px] lg:h-full lg:min-h-[360px]">
               <img
                 src={leadBuild.image}
                 alt={leadBuild.imageAlt}
                 decoding="async"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>
             <div className="lg:col-span-5 p-6 lg:p-9 flex flex-col justify-between">
@@ -579,10 +579,10 @@ export function HomePage() {
                   to={`/work/${build.slug}`}
                   className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
                 >
-                  <div className="h-[220px] lg:h-[260px] bg-[var(--bg-surface-muted)] overflow-hidden">
+                  <div className="h-[220px] lg:h-[280px] bg-[var(--bg-surface-muted)] overflow-hidden">
                     <BuildVisual
                       build={build}
-                      className="transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between">

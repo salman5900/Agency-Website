@@ -8,7 +8,6 @@ import { BrandMark } from './BrandMark';
 const NAV_ITEMS = [
   { to: '/services', label: 'Services' },
   { to: '/work', label: 'Work' },
-  { to: '/pricing', label: 'Pricing' },
   { to: '/about', label: 'About' },
 ] as const;
 

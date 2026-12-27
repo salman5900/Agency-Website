@@ -30,12 +30,12 @@ export function WorkPage() {
               Featured Builds
             </h1>
             <p className="mt-3.5 lg:mt-4 text-[0.95rem] lg:text-base leading-relaxed text-[var(--ink-secondary)] max-w-2xl">
-              Real products designed, engineered, and shipped by BetterConnect—starting with our
-              completed web platform for S V Global Trading L.L.C.
+              Real products designed, engineered, and shipped by BetterConnect—featuring our live
+              web platforms for S V Global Trading L.L.C. and KN Fruits.
             </p>
           </motion.div>
 
-          {FEATURED_BUILDS.length > 1 && (
+          {new Set(FEATURED_BUILDS.map((b) => b.category)).size > 1 && (
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
@@ -95,13 +95,13 @@ export function WorkPage() {
               >
                 <div
                   className={[
-                    'lg:col-span-6 h-[240px] lg:h-[340px] bg-[var(--bg-surface-muted)] overflow-hidden',
+                    'lg:col-span-6 h-[240px] lg:h-full lg:min-h-[340px] bg-[var(--bg-surface-muted)] overflow-hidden',
                     idx % 2 === 1 ? 'lg:order-2' : '',
                   ].join(' ')}
                 >
                   <BuildVisual
                     build={build}
-                    className="transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="object-top transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </div>
 

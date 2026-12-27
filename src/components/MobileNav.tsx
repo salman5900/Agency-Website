@@ -10,7 +10,6 @@ import {
   Search,
   Send,
   Sun,
-  Tag,
   Users,
   X,
 } from 'lucide-react';
@@ -25,7 +24,6 @@ const DOCK_ITEMS = [
   { to: '/', label: 'Home', Icon: Home },
   { to: '/services', label: 'Services', Icon: Layers },
   { to: '/work', label: 'Work', Icon: Briefcase },
-  { to: '/pricing', label: 'Pricing', Icon: Tag },
 ] as const;
 
 const COMPACT_SEARCH_TAGS = ['Web Apps', 'Mobile', 'Ops', 'WhatsApp'] as const;
@@ -355,7 +353,7 @@ export function MobileNav() {
           document.body,
         )}
 
-      {/* Bottom Floating Dock: 4-Icon Main Pill (Home, Services, Work, Pricing) + single floating Search button */}
+      {/* Bottom Floating Dock: 3-Icon Main Pill (Home, Services, Work) + single floating Search button */}
       <nav
         aria-label="Mobile navigation"
         style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom))' }}
