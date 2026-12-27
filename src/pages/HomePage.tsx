@@ -52,11 +52,13 @@ export function HomePage() {
   const [mobileOpenPillarId, setMobileOpenPillarId] = useState<string | null>(
     SERVICE_PILLARS[0].id,
   );
+  const [focusedBuildSlug, setFocusedBuildSlug] = useState<string | null>(null);
   const activePillar =
     SERVICE_PILLARS.find((pillar) => pillar.id === activePillarId) ?? SERVICE_PILLARS[0];
   const ActiveIcon = PILLAR_ICONS[activePillar.id as keyof typeof PILLAR_ICONS] ?? Globe;
 
-  const [leadBuild, ...secondaryBuilds] = FEATURED_BUILDS;
+  const pairBuilds = FEATURED_BUILDS.slice(0, 2);
+  const overflowBuilds = FEATURED_BUILDS.slice(2);
 
   return (
     <div>
@@ -519,73 +521,93 @@ export function HomePage() {
           </Link>
         </Reveal>
 
-        {/* Lead Build */}
-        <Reveal delay={0.05}>
-          <Link
-            to={`/work/${leadBuild.slug}`}
-            className="group glass-window rounded-[24px] lg:rounded-[26px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 hover:-translate-y-0.5 transition-transform duration-300"
-          >
-            <div className="lg:col-span-7 bg-[var(--bg-surface-muted)] overflow-hidden h-[240px] lg:h-full lg:min-h-[360px]">
-              <img
-                src={leadBuild.image}
-                alt={leadBuild.imageAlt}
-                decoding="async"
-                className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-            </div>
-            <div className="lg:col-span-5 p-6 lg:p-9 flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)]">
-                  <span>{leadBuild.clientType}</span>
-                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-primary)]">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
-                    {leadBuild.category}
-                  </span>
-                </div>
-                <h3 className="mt-3 lg:mt-4 font-display text-2xl lg:text-3xl font-semibold text-[var(--ink-primary)]">
-                  {leadBuild.title}
-                </h3>
-                <p className="mt-2.5 lg:mt-3 text-sm lg:text-[0.95rem] leading-relaxed text-[var(--ink-secondary)]">
-                  {leadBuild.summary}
-                </p>
-              </div>
-
-              <div className="mt-6 lg:mt-8 flex items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {leadBuild.stack.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-full bg-[var(--bg-surface-muted)] px-3 py-1 text-xs font-medium text-[var(--ink-primary)]"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <span className="glass-pill-dark rounded-full px-4 py-2 text-xs font-medium inline-flex items-center gap-1.5 group-hover:bg-[#FF5A1F] group-hover:text-white transition-colors shrink-0">
-                  <span>Inspect</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={2} />
-                </span>
-              </div>
-            </div>
-          </Link>
-        </Reveal>
-
-        {/* Secondary Builds */}
-        {secondaryBuilds.length > 0 && (
-          <RevealStagger className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
-            {secondaryBuilds.map((build) => (
-              <RevealItem key={build.slug}>
-                <Link
-                  to={`/work/${build.slug}`}
-                  className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
+        {/* Desktop Side-by-Side Interactive Pair (>= 1024px) */}
+        <Reveal delay={0.05} className="hidden lg:flex gap-6 items-stretch">
+          {pairBuilds.map((build) => {
+            const isFocused = focusedBuildSlug === build.slug;
+            const hasSelection = focusedBuildSlug !== null;
+            return (
+              <article
+                key={build.slug}
+                style={{
+                  flexGrow: !hasSelection ? 1 : isFocused ? 1.38 : 0.72,
+                  flexShrink: 1,
+                  flexBasis: 0,
+                }}
+                className={[
+                  'min-w-0 glass-window rounded-[24px] overflow-hidden flex flex-col transition-[flex-grow,opacity,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+                  isFocused ? 'border-[#FF5A1F]/45' : '',
+                  hasSelection && !isFocused ? 'opacity-90' : '',
+                ].join(' ')}
+              >
+                <button
+                  type="button"
+                  aria-pressed={isFocused}
+                  onClick={() => setFocusedBuildSlug(isFocused ? null : build.slug)}
+                  className="group text-left flex-1 flex flex-col cursor-pointer focus-visible:outline-none"
                 >
-                  <div className="h-[220px] lg:h-[280px] bg-[var(--bg-surface-muted)] overflow-hidden">
+                  <div className="w-full h-[290px] bg-[var(--bg-surface-muted)] overflow-hidden">
                     <BuildVisual
                       build={build}
                       className="object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="p-6 lg:p-7 flex-1 flex flex-col justify-between">
+                  <div className="p-7 pb-4 flex-1 flex flex-col">
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)]">
+                      <span className="truncate">{build.clientType}</span>
+                      <span className="inline-flex items-center gap-1.5 text-[var(--ink-primary)] shrink-0">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF5A1F]" />
+                        {build.category}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                      {build.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {build.summary}
+                    </p>
+                  </div>
+                </button>
+
+                <div className="px-7 pb-7 pt-2 flex items-center justify-between gap-3">
+                  <span className="text-xs font-medium text-[var(--ink-muted)] truncate">
+                    {build.metricsLabel}
+                  </span>
+                  <Link
+                    to={`/work/${build.slug}`}
+                    aria-label={`Inspect ${build.title}`}
+                    className={[
+                      'rounded-full inline-flex items-center gap-1.5 text-xs font-medium shrink-0 transition-colors',
+                      isFocused
+                        ? 'glass-pill-dark px-4 py-2 hover:bg-[#FF5A1F] hover:text-white'
+                        : 'glass-pill w-9 h-9 justify-center hover:bg-[#FF5A1F] hover:text-white',
+                    ].join(' ')}
+                  >
+                    {isFocused && <span>Inspect Build</span>}
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                  </Link>
+                </div>
+              </article>
+            );
+          })}
+        </Reveal>
+
+        {/* Additional Builds (3rd+ stacked cleanly below on Desktop) */}
+        {overflowBuilds.length > 0 && (
+          <RevealStagger className="hidden lg:grid grid-cols-2 gap-6 mt-6">
+            {overflowBuilds.map((build) => (
+              <RevealItem key={build.slug}>
+                <Link
+                  to={`/work/${build.slug}`}
+                  className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full hover:-translate-y-0.5 transition-transform duration-300"
+                >
+                  <div className="h-[280px] bg-[var(--bg-surface-muted)] overflow-hidden">
+                    <BuildVisual
+                      build={build}
+                      className="object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-7 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between text-xs font-medium text-[var(--ink-secondary)]">
                         <span>{build.clientType}</span>
@@ -613,6 +635,45 @@ export function HomePage() {
             ))}
           </RevealStagger>
         )}
+
+        {/* Mobile Stacked Cards (< 1024px) */}
+        <RevealStagger className="lg:hidden grid grid-cols-1 gap-5">
+          {FEATURED_BUILDS.map((build) => (
+            <RevealItem key={build.slug}>
+              <Link
+                to={`/work/${build.slug}`}
+                className="group glass-window rounded-[24px] overflow-hidden flex flex-col h-full"
+              >
+                <div className="h-[220px] bg-[var(--bg-surface-muted)] overflow-hidden">
+                  <BuildVisual build={build} className="object-top" />
+                </div>
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--ink-secondary)]">
+                      <span className="truncate">{build.clientType}</span>
+                      <span className="text-[var(--ink-primary)] shrink-0">{build.category}</span>
+                    </div>
+                    <h3 className="mt-3 font-display text-2xl font-semibold text-[var(--ink-primary)]">
+                      {build.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                      {build.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex items-center justify-between">
+                    <span className="text-xs font-medium text-[var(--ink-muted)]">
+                      {build.metricsLabel}
+                    </span>
+                    <span className="glass-pill rounded-full w-9 h-9 flex items-center justify-center">
+                      <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            </RevealItem>
+          ))}
+        </RevealStagger>
       </section>
 
       {/* Closing Conversion Window */}
